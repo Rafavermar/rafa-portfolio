@@ -7,7 +7,12 @@ import { getCollection } from "astro:content";
 
 const projects = (await getCollection("projects"))
   .filter((project) => !project.data.draft)
-  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured))
+  .sort(
+    (a, b) =>
+      Number(b.data.spotlight) - Number(a.data.spotlight) ||
+      Number(b.data.featured) - Number(a.data.featured) ||
+      a.data.title.localeCompare(b.data.title),
+  )
   .slice(0, 4);
 ---
 
@@ -71,6 +76,7 @@ const projects = (await getCollection("projects"))
               tags={project.data.tags}
               image={project.data.image}
               imageAlt={project.data.title}
+              spotlight={project.data.spotlight}
             />
           ))
         }

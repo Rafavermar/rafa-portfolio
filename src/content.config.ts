@@ -21,6 +21,7 @@ const projects = defineCollection({
     links: z.array(linkSchema).default([]),
     tags: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
+    spotlight: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
 });
