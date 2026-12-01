@@ -1,4 +1,6 @@
 ---
+kind: "archive"
+order: 99
 title: "FastAPI microservices on Kubernetes"
 description: "Simple FastAPI REST API deployed and exposed from Kubernetes."
 image: "/images/work/fastapi-k8s-simple-exercise.svg"

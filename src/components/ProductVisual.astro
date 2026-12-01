@@ -1,0 +1,25 @@
+---
+import { Picture } from "astro:assets";
+import lunarFull from "../assets/products/lunar-atlas.jpg";
+import lunarMoon from "../assets/products/lunar-moon.jpg";
+import { svgReveia, svgTakt } from "../lib/illustrations";
+import type { Product } from "../lib/content";
+import type { Lang } from "../i18n/ui";
+
+interface Props { product: Product; lang: Lang; full?: boolean; eager?: boolean }
+const { product: p, lang, full = false, eager = false } = Astro.props;
+const lunarAlt = lang === "es" ? "Lunar Resource Evidence Atlas: la Luna con evidencias revisadas sobre sus recursos" : "Lunar Resource Evidence Atlas: the Moon with reviewed resource evidence";
+---
+<div class:list={["vis", { img: p.id === "lunar" && full, moonvis: p.id === "lunar" && !full }]} style={`--h:${p.hue};view-transition-name:v-${p.id}`}>
+  {p.id === "reveia" && <Fragment set:html={svgReveia(lang)} />}
+  {p.id === "takt" && <Fragment set:html={svgTakt(lang)} />}
+  {p.id === "lunar" && full && (
+    <Picture src={lunarFull} formats={["avif", "webp"]} widths={[640, 960, 1280, 1690]} sizes="(max-width: 960px) 100vw, 900px" alt={lunarAlt} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} class="lunar-full" />
+  )}
+  {p.id === "lunar" && !full && (
+    <Picture src={lunarMoon} formats={["avif", "webp"]} widths={[200, 300, 420]} sizes="190px" alt={lunarAlt} loading="lazy" class="lunar-moon" />
+  )}
+  {p.id === "platform" && (
+    <div class="pipe" aria-hidden="true">{p.flow[lang].map((s, i) => <><span class={i === 1 ? "d" : ""}>{s}</span>{i < 2 && <em>→</em>}</>)}</div>
+  )}
+</div>

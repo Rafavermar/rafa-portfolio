@@ -1,4 +1,4 @@
-﻿---
+---
 title: "FastAPI on AKS with Terraform"
 description: "Infrastructure and deployment notes for FastAPI microservices on Azure AKS."
 image: "/images/work/fastapi-aks-terraform.jpg"

@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Docker CI/CD with Jenkins and SonarQube"
 description: "A CI/CD exercise using Git, Docker, Jenkins and SonarQube around a small Python application."
 image: "/images/work/jenkins-docker-cicd.jpg"

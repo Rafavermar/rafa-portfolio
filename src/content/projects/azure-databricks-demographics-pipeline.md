@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Azure Databricks demographics pipeline with Power BI"
 description: "Medallion-style demographics pipeline on Azure Databricks with Power BI reporting."
 image: "/images/work/azure-databricks-demographics-pipeline.jpg"

@@ -1,4 +1,4 @@
-﻿---
+---
 title: "IoT monitoring with Spark Structured Streaming"
 description: "A smart-farm monitoring system using Scala, Apache Spark Structured Streaming and Kafka."
 image: "/images/work/iot-spark-kafka-scala.jpg"

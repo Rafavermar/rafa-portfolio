@@ -1,4 +1,8 @@
 ---
+kind: "oss"
+order: 2
+year: 2026
+descriptionEs: "MVP abierto de FinOps para LLM con identidad: uso y coste por identidad, ingiriendo solo metadatos por defecto."
 title: "LLM Observer"
 description: "Open-source MVP for identity-aware LLM FinOps, usage visibility and operational hygiene with metadata-only ingestion by default."
 image: "/images/work/llm-observer.png"

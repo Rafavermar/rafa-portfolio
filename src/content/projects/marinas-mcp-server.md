@@ -1,4 +1,8 @@
 ---
+kind: "oss"
+order: 5
+year: 2025
+descriptionEs: "Primer servidor MCP con FastMCP, Azure Web Apps y MongoDB para consultar tarifas de amarre a partir de fuentes públicas."
 title: "Marinas MCP Server"
 description: "A first MCP server proof of concept using FastMCP, Azure Web Apps and MongoDB."
 image: "/images/work/marinas-mcp.jpg"

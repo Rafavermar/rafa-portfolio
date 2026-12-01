@@ -1,4 +1,8 @@
 ---
+kind: "lab"
+order: 7
+year: 2025
+descriptionEs: "Ingesta de datos personales con cifrado a nivel de columna en Databricks Free Edition."
 title: "Column-level PII encryption on Databricks"
 description: "A Databricks Free Edition exercise focused on column-level handling of personally identifiable information."
 image: "/images/work/databricks-pii.jpg"

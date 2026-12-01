@@ -10,8 +10,12 @@ const linkSchema = z.object({
 const projects = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
   schema: z.object({
+    kind: z.enum(["oss", "lab", "archive"]).default("archive"),
+    order: z.number().default(99),
+    year: z.number().optional(),
     title: z.string(),
     description: z.string(),
+    descriptionEs: z.string().optional(),
     image: z.string().optional(),
     context: z.string().optional(),
     problem: z.string().optional(),
@@ -29,6 +33,7 @@ const projects = defineCollection({
 const articles = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/articles" }),
   schema: z.object({
+    lang: z.enum(["en", "es"]),
     title: z.string(),
     date: z.string().optional(),
     source: z.string(),
@@ -43,6 +48,7 @@ const articles = defineCollection({
 const certifications = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/certifications" }),
   schema: z.object({
+    order: z.number().default(99),
     name: z.string(),
     issuer: z.string(),
     image: z.string().optional(),

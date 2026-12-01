@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Snowflake, Snowpark and Streamlit analytics app"
 description: "Snowflake data application work using Snowpark, Streamlit and basic machine learning."
 image: "/images/work/snowflake-snowpark-streamlit.jpg"

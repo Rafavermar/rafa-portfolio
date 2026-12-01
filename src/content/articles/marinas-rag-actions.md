@@ -1,4 +1,5 @@
 ---
+lang: "es"
 title: "Marinas RAG Actions"
 date: "2025-12-16"
 source: "Medium"

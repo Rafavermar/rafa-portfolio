@@ -1,4 +1,8 @@
 ---
+kind: "lab"
+order: 5
+year: 2025
+descriptionEs: "Pequeño agente analítico en Databricks Free Edition con un modelo fundacional y una herramienta de ejecución en Python."
 title: "Tiny analytics agent on Databricks"
 description: "A small Databricks Free Edition agent that uses a foundation model and a Python execution tool for simple analytics questions."
 image: "/images/work/databricks-ai-agent.jpg"

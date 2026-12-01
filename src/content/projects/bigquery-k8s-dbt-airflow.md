@@ -1,4 +1,4 @@
-﻿---
+---
 title: "BigQuery transformations with dbt, Airflow and Kubernetes"
 description: "Automated BigQuery transformation workflow using dbt, Airflow, Kubernetes and GitHub Actions."
 image: "/images/work/bigquery-k8s-dbt-airflow.jpg"

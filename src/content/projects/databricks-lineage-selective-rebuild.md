@@ -1,4 +1,8 @@
 ---
+kind: "lab"
+order: 2
+year: 2026
+descriptionEs: "Reconstruye solo la rama mínima del linaje necesaria para una vista Gold, con un recorrido BFS sobre Databricks Free Edition."
 title: "Selective rebuild by Lineage BFS on Databricks"
 description: "Databricks Free Edition POC for rebuilding only the minimum upstream lineage branch required for a Gold view."
 image: "/images/work/databricks-lineage-selective-rebuild.png"

@@ -1,69 +1,29 @@
-[
-  {
-    "company": "Capgemini",
-    "role": "Data Engineer & Architect",
-    "period": "2026/01 - Present",
-    "location": "Málaga, Spain · Remote",
-    "summary": "PySpark, Synapse, Microsoft Fabric and migration work. Data platform engineering, metadata-driven system evolution, Databricks platform solutions and MongoDB.",
-    "stack": [
-      "Spark",
-      "Python",
-      "Azure",
-      "Databricks",
-      "Microsoft Fabric",
-      "MongoDB",
-      "Airflow",
-      "Azure DevOps"
-    ]
-  },
-  {
-    "company": "Aszendit Tech / SARIA Group",
-    "role": "Data Engineer & Architect",
-    "period": "2025/09 - 2026/01",
-    "location": "Germany · Remote",
-    "summary": "Databricks ETL on Delta Lake, Unity Catalog and ADLS Gen2, using Synapse Link, Autoloader, Azure DevOps CI/CD, DataM8/Jinja, Power BI semantic models and ADF orchestration.",
-    "stack": [
-      "PySpark",
-      "SQL",
-      "Databricks",
-      "Delta Lake",
-      "Unity Catalog",
-      "ADF",
-      "Power BI",
-      "Azure DevOps"
-    ]
-  },
-  {
-    "company": "Minsait / Indra",
-    "role": "Data Engineer & Architect",
-    "period": "2024/08 - 2025/09",
-    "location": "Málaga, Spain · Remote",
-    "summary": "Concurrent PySpark and Scala projects around Synapse migration, audit data, environmental integration and enterprise data virtualization.",
-    "stack": [
-      "Spark",
-      "Python",
-      "Scala",
-      "Azure Data Lake",
-      "Databricks",
-      "Data Factory",
-      "Synapse",
-      "Denodo"
-    ]
-  },
-  {
-    "company": "Santander Digital Services",
-    "role": "Software Security Development Analyst",
-    "period": "2023/09 - 2024/03",
-    "location": "Málaga, Spain",
-    "summary": "Software and security work around APIs, OAuth 2.0, identity and access management, with support for data engineering patterns including Kafka, Spark, Airflow and pipelines.",
-    "stack": [
-      "Java",
-      "Spring Boot",
-      "Kafka",
-      "OAuth 2.0",
-      "IAM",
-      "Airflow",
-      "Spark"
-    ]
+{
+  "jobs": [
+    { "from": "2026", "to": { "en": "now", "es": "hoy" }, "role": "Senior Data & Platform Engineer", "org": "ASafe", "place": { "en": "Málaga · hybrid", "es": "Málaga · híbrido" },
+      "en": "Databricks stable in production, controlled ADF↔Databricks CI/CD promotions, Lakeflow Jobs migration, AWS target design.",
+      "es": "Databricks estable en producción, promociones CI/CD controladas entre ADF y Databricks, migración a Lakeflow Jobs y diseño del destino en AWS.",
+      "stack": "Databricks · Lakeflow · ADF · Unity Catalog · AWS" },
+    { "from": "2026", "to": { "en": "2026", "es": "2026" }, "role": "Data Engineer & Platform Architect", "org": "Capgemini", "place": { "en": "remote", "es": "remoto" },
+      "en": "Synapse, ADF and SAP BW ingestion for a Dutch insurer; Fabric and Databricks accelerators.",
+      "es": "Ingesta con Synapse, ADF y SAP BW para una aseguradora holandesa; aceleradores de Fabric y Databricks.",
+      "stack": "Synapse · ADF · SAP BW · Fabric" },
+    { "from": "2025", "to": { "en": "2026", "es": "2026" }, "role": "Data Engineer", "org": "Aszendit Tech · SARIA Group", "place": { "en": "Germany · remote", "es": "Alemania · remoto" },
+      "en": "Delta / Unity Catalog ETL; Spark jobs from ~20 to ~3 minutes.",
+      "es": "ETL con Delta y Unity Catalog; jobs de Spark de ~20 a ~3 minutos.",
+      "stack": "Delta · Unity Catalog · Auto Loader · Power BI" },
+    { "from": "2024", "to": { "en": "2025", "es": "2025" }, "role": "Data Architect & Engineer (Lead)", "org": "Minsait · Indra", "place": { "en": "remote", "es": "remoto" },
+      "en": "Cloud integration, SQL migration, ESG KPI pipelines up to 1,000 M rows.",
+      "es": "Integración cloud, migración SQL, pipelines de KPIs ESG de hasta 1.000 M de filas.",
+      "stack": "PySpark · Scala · Synapse · Denodo" },
+    { "from": "2023", "to": { "en": "2024", "es": "2024" }, "role": "Software Security Development Analyst", "org": "Santander Digital Services", "place": { "en": "Málaga", "es": "Málaga" },
+      "en": "OAuth 2.0, OIDC/SAML and identity, alongside Kafka and Spark streaming.",
+      "es": "OAuth 2.0, OIDC/SAML e identidad, además de streaming con Kafka y Spark.",
+      "stack": "OAuth 2.0 · OIDC/SAML · Kafka · Spark" }
+  ],
+  "earlier": {
+    "orgs": "Bosonit · Babel · Grupo Bimbo",
+    "en": "Java/Spring backend at Bosonit and Babel (2023); earlier, AI vision and statistical process control (SPC) at Grupo Bimbo.",
+    "es": "Backend Java/Spring en Bosonit y Babel (2023); antes, visión artificial y control estadístico de procesos (SPC) en Grupo Bimbo."
   }
-]
+}

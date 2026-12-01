@@ -1,4 +1,8 @@
 ---
+kind: "lab"
+order: 6
+year: 2025
+descriptionEs: "Pipeline completo con Lakeflow sobre datos públicos de TPC-H y arquitectura medallion (bronze, silver y gold)."
 title: "Bronze-Silver-Gold Lakeflow pipeline"
 description: "A complete Databricks Lakeflow pipeline using public TPC-H data and a medallion architecture."
 image: "/images/work/databricks-lakeflow.jpg"

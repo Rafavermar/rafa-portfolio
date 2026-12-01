@@ -1,4 +1,5 @@
 ---
+lang: "en"
 title: "Python solutions for a data engineering interview"
 date: "2024-03-02"
 source: "Medium"

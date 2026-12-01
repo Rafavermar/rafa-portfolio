@@ -1,0 +1,62 @@
+[
+  {
+    "id": "reveia", "name": "Reveia", "stage": 2, "hue": 152, "private": true,
+    "status": { "en": "Preparing Google Play closed testing", "es": "Preparando la prueba cerrada en Google Play" },
+    "kind": { "en": "Android app · health companion", "es": "App Android · acompañamiento de salud" },
+    "desc": {
+      "en": "A visual companion for following a prescribed medication plan, for older adults, people with low vision and their caregivers. Notification, camera check, done — offline-first. It never diagnoses or changes doses.",
+      "es": "Acompañante visual para seguir un tratamiento pautado por un profesional, pensado para personas mayores, con baja visión y sus cuidadores. Aviso, comprobación con la cámara y listo; funciona sin conexión. Nunca diagnostica ni cambia dosis."
+    },
+    "flow": { "en": ["Notification", "Camera check", "Done"], "es": ["Aviso", "Cámara", "Listo"] },
+    "stack": "React 19 · Capacitor 8 · on-device OCR",
+    "built": {
+      "en": ["React 19 + Capacitor 8 Android client with a synthetic, safety-bounded dose flow", "On-device, offline medication-box recognition (OCR and barcode)", "Bounded caregiver accounts and invitations; undo of the last confirmation", "Google Play readiness review with store listing and signing plan"],
+      "es": ["Cliente Android con React 19 y Capacitor 8, con un flujo de toma sintético y acotado", "Reconocimiento de la caja del medicamento en el propio móvil y sin conexión (OCR y código de barras)", "Cuentas e invitaciones para cuidadores con permisos limitados; deshacer la última toma", "Revisión de requisitos para Google Play, con ficha de la tienda y plan de firma"]
+    }
+  },
+  {
+    "id": "takt", "name": "Takt", "stage": 3, "hue": 28, "private": true,
+    "status": { "en": "Private beta · invitation only", "es": "Beta privada · por invitación" },
+    "kind": { "en": "PWA · household shopping", "es": "PWA · compra doméstica" },
+    "desc": {
+      "en": "Turns grocery receipts into a reviewable history and, step by step, into explainable shopping lists. Shared households, bilingual, revocable sessions.",
+      "es": "Convierte los tickets de la compra en un historial que puedes revisar y, poco a poco, en listas de la compra que explican sus sugerencias. Hogares compartidos, bilingüe y con sesiones revocables."
+    },
+    "flow": { "en": ["Receipt", "History", "List"], "es": ["Ticket", "Historial", "Lista"] },
+    "stack": "PWA · modular monolith · immutable releases",
+    "built": {
+      "en": ["Invitation-only access, revocable sessions, password recovery", "Shared households and user administration", "Bilingual interface (Spanish first, English)", "Every merged change ships an immutable release deployed by the platform"],
+      "es": ["Acceso solo por invitación, sesiones revocables, recuperación de contraseña", "Hogares compartidos y administración de usuarios", "Interfaz bilingüe (español primero, inglés)", "Cada cambio fusionado publica una versión inmutable que despliega la propia plataforma"]
+    }
+  },
+  {
+    "id": "lunar", "slug": "lunar-evidence-atlas", "name": "Lunar Evidence Atlas", "stage": 1, "hue": 220, "private": true,
+    "status": { "en": "Phase 1 · local preview", "es": "Fase 1 · vista previa local" },
+    "kind": { "en": "3D atlas · open science", "es": "Atlas 3D · ciencia abierta" },
+    "desc": {
+      "en": "An interactive 3D Moon atlas of traceable evidence on lunar resources. LCROSS, SOFIA and Chang’E-6 records keep their method, uncertainty and citations — compared honestly, never averaged.",
+      "es": "Atlas 3D interactivo de la Luna con evidencia trazable sobre sus recursos. Los registros de LCROSS, SOFIA y Chang’E-6 conservan método, incertidumbre y citas: se comparan con honestidad, nunca se promedian."
+    },
+    "flow": { "en": ["Reviewed evidence", "Bronze·Silver·Gold", "3D atlas"], "es": ["Evidencia revisada", "Bronze·Silver·Gold", "Atlas 3D"] },
+    "stack": "CesiumJS · FastAPI · DuckDB/Parquet",
+    "built": {
+      "en": ["Reviewed LCROSS, SOFIA/FORCAST and Chang’E-6 records with method, uncertainty and citations", "Local Bronze/Silver/Gold Parquet + DuckDB behind a FastAPI evidence service", "Bilingual side-by-side comparison that never averages different measurements", "Shareable evidence links, keyboard selection and automated tests"],
+      "es": ["Registros revisados de LCROSS, SOFIA/FORCAST y Chang’E-6 con método, incertidumbre y citas", "Parquet Bronze/Silver/Gold y DuckDB en local, detrás de un servicio de evidencias en FastAPI", "Comparación bilingüe en paralelo que nunca promedia medidas distintas", "Enlaces para compartir cada evidencia, selección con teclado y tests automáticos"]
+    }
+  },
+  {
+    "id": "platform", "slug": "mini-pc-platform", "name": "Mini-PC Platform", "stage": 4, "hue": 268, "private": false,
+    "status": { "en": "Running · serves the other products", "es": "En marcha · sirve a los demás productos" },
+    "kind": { "en": "Self-hosted platform · AI agents", "es": "Plataforma autoalojada · agentes de IA" },
+    "desc": {
+      "en": "A reproducible engineering platform on one machine: isolated development and serving, immutable releases by digest, automated delivery and supervised AI-agent coordination with shared project memory.",
+      "es": "Plataforma de ingeniería reproducible en un solo equipo: desarrollo y producción aislados, versiones inmutables por digest, despliegue automático y agentes de IA coordinados y supervisados, con memoria de proyecto compartida."
+    },
+    "flow": { "en": ["DEV", "Immutable release", "SERVING"], "es": ["DEV", "Versión inmutable", "SERVING"] },
+    "stack": "Compose · OCI digests · ARM64 CI · agents",
+    "built": {
+      "en": ["Separate DEV and SERVING: networks, data, secrets and lifecycles", "Immutable OCI releases pinned by digest; production never rebuilds branches", "Isolated public ingress per project; private administration", "Supervised AI-agent coordination with shared project memory; ARM64-first CI"],
+      "es": ["DEV y SERVING separados: redes, datos, secretos y ciclo de vida propios", "Versiones OCI inmutables fijadas por digest; en producción nunca se recompilan ramas", "Acceso público aislado por proyecto; administración privada", "Agentes de IA coordinados y supervisados, con memoria de proyecto compartida; CI primero en ARM64"]
+    }
+  }
+]

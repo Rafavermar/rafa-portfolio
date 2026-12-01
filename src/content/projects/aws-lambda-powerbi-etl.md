@@ -1,4 +1,4 @@
-﻿---
+---
 title: "AWS Lambda ETL to Power BI API"
 description: "Serverless ETL experiment with Lambda, API Gateway, Docker, FastAPI and Power BI streaming."
 image: "/images/work/aws-lambda-powerbi-etl.png"

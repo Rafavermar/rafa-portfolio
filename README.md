@@ -1,51 +1,52 @@
 # rafa-site
 
-Personal website for Rafael Vera Maranon, built with Astro, Tailwind CSS, and Markdown content. The site is static, fast, and ready for GitHub Pages.
+Personal website for Rafael Vera Marañón, built with Astro (static output) and published on GitHub Pages. Bilingual (`/en/`, `/es/`), light/dark theme, no UI framework. The only runtime dependency besides Astro is `three`, loaded with a dynamic import for the home-page scene.
 
 ## Local Development
 
-Recommended local runtime:
-
-- Node.js 22.12.0 or newer
-
-Install dependencies:
+Recommended local runtime: Node.js 22.12.0 or newer.
 
 ```bash
 npm install
+npm run dev        # development server
+npm run build      # production build into dist/
+npm run check:dist # internal links/anchors + no e-mail, phone, IPs or private hosts in dist/
+npm run preview    # serve dist/ locally
 ```
 
-Run the local development server:
+## Structure
 
-```bash
-npm run dev
+| Path | What lives there |
+| --- | --- |
+| `src/pages/[lang]/index.astro` | Home (EN/ES): hero, products, updates, experience, open source & writing, certifications & education, contact |
+| `src/pages/en/products/`, `src/pages/es/productos/` | Product case pages |
+| `src/pages/en/projects/`, `src/pages/es/proyectos/` | Filterable archive and project pages |
+| `src/pages/index.astro` | Root: sends visitors to `/es/` or `/en/` (saved choice, then browser language) |
+| `src/i18n/ui.ts` | Interface copy in English and Spanish (Spain) and route helpers |
+| `src/data/*.json` | Profile, products, updates, experience and education (EN/ES) |
+| `src/content/{projects,articles,certifications}/` | Markdown collections |
+| `src/scripts/globe.ts` | Three.js scene, loaded after first paint, only with WebGL; static fallback otherwise |
+| `src/assets/` | Images and fonts processed by `astro:assets` (WebP/AVIF, responsive) |
+| `public/documents/` | Public CVs (EN/ES) without phone, e-mail or postal address |
+| `public/og/` | Static Open Graph images per language |
+
+Old routes (`/projects/…`, `/about/`, `/writing/`, `/certifications/`, `/contact/`, `/expertise/`) redirect to the English pages (see `redirects` in `astro.config.ts`).
+
+## Add An Update ("Novedades")
+
+Updates are a hand-reviewed list in `src/data/updates.json`; they are not generated from private repositories (GitHub Pages builds have no access to them). Add an entry at the top:
+
+```json
+{ "date": "2026-12-05", "product": "takt", "en": "Short sentence in English", "es": "Frase breve en español de España" }
 ```
 
-Build the production site:
+- `product` must be one of the ids in `src/data/products.json` (`reveia`, `takt`, `lunar`, `platform`).
+- Write what changed for a reader, not the pull-request title. Never include domains, hostnames, user data or internal details.
+- The list is sorted by date at build time; the product case page shows its own entries.
 
-```bash
-npm run build
-```
+## Products
 
-Preview the production build locally:
-
-```bash
-npm run preview
-```
-
-## Content Structure
-
-Reusable profile information lives in:
-
-- `src/data/profile.json`
-- `src/data/social-links.json`
-
-Markdown content lives in:
-
-- `src/content/projects/`
-- `src/content/articles/`
-- `src/content/certifications/`
-
-Most updates should be possible by editing those files, without changing Astro components.
+`src/data/products.json` holds each product's status, stage (0 = idea … 4 = running), description, flow and "what exists today" in both languages. `private: true` shows "Request access / Pedir acceso", which points to a LinkedIn message or the contact section; private products never link to instances or repositories.
 
 ## Add A Project
 
@@ -53,7 +54,11 @@ Create a new Markdown file in `src/content/projects/`, for example:
 
 ```md
 ---
+kind: "oss" # oss | lab | archive (default)
+order: 6
+year: 2026
 title: "Data Platform Modernization"
+descriptionEs: "Resumen breve en español."
 description: "Short, plain-language summary."
 context: "Where this work fits."
 problem: "The problem or constraint."
@@ -82,6 +87,7 @@ Create a new Markdown file in `src/content/articles/`, for example:
 
 ```md
 ---
+lang: "en" # language of the article itself
 title: "Article Title"
 date: "2026-05-01"
 source: "Medium"
@@ -101,7 +107,9 @@ Create a new Markdown file in `src/content/certifications/`, for example:
 
 ```md
 ---
+order: 5
 name: "Certification Name"
+image: "/images/certifications/badge.png" # file in src/assets/certifications/
 issuer: "Issuer"
 date: "2026"
 credentialUrl: "https://example.com/credential"
@@ -113,39 +121,19 @@ tags:
 
 Only publish certifications that are accurate and safe to share publicly.
 
-## GitHub Pages Deployment
+## CI And Deployment
 
-This repository includes `.github/workflows/deploy.yml`.
+- `.github/workflows/ci.yml` runs on every pull request: `astro check`, build and `scripts/check-dist.mjs`. Concurrent runs for the same branch are cancelled.
+- `.github/workflows/deploy.yml` builds and publishes to GitHub Pages only from `main` (custom domain in `public/CNAME`).
 
-To enable deployment:
+### Roll back
 
-1. Push the repository to GitHub.
-2. Open the repository on GitHub.
-3. Go to `Settings` -> `Pages`.
-4. Set `Build and deployment` to `GitHub Actions`.
-5. Push to `main`.
+Revert the merge commit on `main` and push; the deploy workflow republishes the previous version:
 
-The workflow builds the Astro site and publishes the `dist/` output to GitHub Pages.
-
-The Astro config automatically uses the repository name as the base path when building on GitHub Actions. The default Pages URL will look like:
-
-```text
-https://<github-user>.github.io/<repository-name>/
+```bash
+git revert -m 1 <merge-commit-sha>
+git push origin main
 ```
-
-## Custom Domain Later
-
-Do not configure DNS yet.
-
-When you are ready to replace the current Carrd site:
-
-1. Decide the final domain or subdomain.
-2. Add that domain in GitHub repository `Settings` -> `Pages` -> `Custom domain`.
-3. Add the required DNS records at your DNS provider, following GitHub Pages documentation.
-4. Set the production `SITE_URL` and `BASE_PATH=/` during deployment if needed.
-5. Enable HTTPS in GitHub Pages after DNS is verified.
-
-Keep the Carrd setup unchanged until the GitHub Pages site is reviewed and ready to become the public site.
 
 ## License
 
@@ -153,11 +141,6 @@ The site code is licensed under the MIT License.
 
 Personal content, project descriptions, articles, profile data, CV material, images, documents, and other assets are not covered by the MIT License and remain all rights reserved unless stated otherwise. See `LICENSE` for details.
 
-## Personal Content Still Needed
+## Fonts
 
-The first version now uses the CV and public Medium material where it could be verified. Please provide:
-
-- Public-safe CV file or URL, if you want a download link.
-- Final About copy refinements, if you want a different emphasis.
-- Public-safe project examples with context, problem, solution, stack, and impact.
-- Certification issue dates and public credential URLs.
+Saira, Inter Tight and JetBrains Mono (latin subsets) are self-hosted from `src/assets/fonts/`; all three are distributed under the SIL Open Font License 1.1.

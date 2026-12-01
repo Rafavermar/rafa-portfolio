@@ -1,0 +1,12 @@
+[
+  { "date": "2026-12-01", "product": "reveia", "en": "Undo the last dose confirmation for a few seconds, consistent with caregiver alerts", "es": "Ahora se puede deshacer la última toma durante unos segundos, en coherencia con los avisos al cuidador" },
+  { "date": "2026-12-01", "product": "reveia", "en": "Google Play Data safety information updated for name search and on-device ML diagnostics", "es": "Actualizada la «Seguridad de los datos» de Google Play: búsqueda por nombre y diagnóstico de ML en el propio móvil" },
+  { "date": "2026-12-01", "product": "platform", "en": "CI runs on an own ARM64 runner first; hosted minutes only for x86 work", "es": "La CI se ejecuta primero en un runner ARM64 propio; los minutos de GitHub quedan para las tareas x86" },
+  { "date": "2026-12-01", "product": "platform", "en": "Reviewed first-install path for a new product, synthetic data only", "es": "Proceso revisado de primera instalación para un producto nuevo, solo con datos sintéticos" },
+  { "date": "2026-11-29", "product": "lunar", "en": "New evidence record: Chang’E-6 far-side OH/H₂O", "es": "Nueva evidencia: OH/H₂O en la cara oculta de la Luna (Chang’E-6)" },
+  { "date": "2026-11-29", "product": "takt", "en": "Purchases split into Upload, To review and a dedicated receipt review", "es": "La sección de compras se divide en Subir, Pendientes de revisar y una pantalla propia para revisar cada ticket" },
+  { "date": "2026-11-29", "product": "takt", "en": "Administration moved to its own section", "es": "La administración tiene ahora su propia sección" },
+  { "date": "2026-11-29", "product": "reveia", "en": "Google Play publishing requirements review (closed testing path)", "es": "Revisión de requisitos para publicar en Google Play (mediante prueba cerrada)" },
+  { "date": "2026-11-13", "product": "lunar", "en": "Evidence loading errors localised in English and Spanish", "es": "Mensajes de error al cargar evidencias, traducidos al inglés y al español" },
+  { "date": "2026-11-12", "product": "lunar", "en": "Inspect stored evidence coordinates from the atlas", "es": "Consultar en el atlas las coordenadas guardadas de cada evidencia" }
+]

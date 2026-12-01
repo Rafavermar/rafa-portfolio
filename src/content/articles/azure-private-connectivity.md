@@ -1,4 +1,5 @@
 ---
+lang: "en"
 title: "Bullet-proof private connectivity in Azure"
 date: "2025-07-23"
 source: "Medium"
