@@ -1,4 +1,5 @@
 ---
+lang: "en"
 title: "From Normalization to Denormalization in Power BI. Star Schema."
 date: "2025-07-23"
 source: "Medium"

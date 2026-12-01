@@ -1,4 +1,5 @@
 ---
+lang: "es"
 title: "Big Data and AI in average speed enforcement"
 date: "2025-07-05"
 source: "Medium"

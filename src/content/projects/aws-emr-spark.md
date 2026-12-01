@@ -1,4 +1,4 @@
-﻿---
+---
 title: "AWS EMR and Apache Spark data engineering project"
 description: "Practical Spark processing setup on Amazon EMR."
 image: "/images/work/aws-emr-spark.jpg"

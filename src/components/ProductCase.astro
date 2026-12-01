@@ -1,0 +1,50 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductVisual from "./ProductVisual.astro";
+import Stage from "./Stage.astro";
+import { ui, routes, other, type Lang } from "../i18n/ui";
+import { products, updates, profile, type Product } from "../lib/content";
+import { withBase } from "../lib/paths";
+
+interface Props { lang: Lang; product: Product }
+const { lang, product: p } = Astro.props;
+const t = ui[lang];
+const log = updates.filter((u) => u.product === p.id);
+const linkedin = profile.links.find((l) => l.label === "LinkedIn")!.url;
+const ld = [{ "@type": "CreativeWork", name: p.name, description: p.desc[lang], inLanguage: lang, creator: { "@id": new URL(withBase("/#person"), Astro.site ?? "https://rafael-vera-maranon.com").href } }];
+---
+<Layout lang={lang} title={`${p.name} · ${profile.name}`} description={p.desc[lang]} path={routes.product(lang, p.slug)} alt={routes.product(other(lang), p.slug)} active="products" ogType="article" jsonld={ld}>
+  <article class="casepage wrap" style={`--h:${p.hue}`}>
+    <a class="back" href={`${withBase(routes.home(lang))}#products`}>← {t.back}</a>
+    <ProductVisual product={p} lang={lang} full eager />
+    <div class="body">
+      <span class="st"><i></i>{p.status[lang]}</span>
+      <h1 style={`view-transition-name:t-${p.id}`}>{p.name}</h1>
+      <p class="lead">{p.desc[lang]}</p>
+      <div class="facts">
+        <div><small>{t.what}</small>{p.kind[lang]}</div>
+        <div><small>{t.status}</small>{t.stages[p.stage]}<Stage stage={p.stage} lang={lang} /></div>
+        <div><small>{t.stack}</small>{p.stack}</div>
+      </div>
+      <h2>{t.built}</h2>
+      <ul class="hl">{p.built[lang].map((x) => <li>{x}</li>)}</ul>
+      <h2>{t.how}</h2>
+      <div class="flowl">{p.flow[lang].map((s, i) => <><span>{s}</span>{i < p.flow[lang].length - 1 && <span aria-hidden="true" style="border:0;background:none;padding:0">→</span>}</>)}</div>
+      {log.length > 0 && (
+        <>
+          <h2>{t.recent}</h2>
+          <ul class="hl">{log.map((u) => <li><time class="mono" style="color:var(--ink3);margin-right:10px" datetime={u.date}>{u.date}</time>{u[lang]}</li>)}</ul>
+        </>
+      )}
+      {p.private && (
+        <div class="access">
+          <div><b>{t.access}</b><p>{t.accessP}</p></div>
+          <div class="ctas" style="margin:0"><a class="btn pri" href={linkedin} rel="noopener">{t.accessLi} ↗</a><a class="btn" href={`${withBase(routes.home(lang))}#contact`}>{t.accessC}</a></div>
+        </div>
+      )}
+      <nav class="othercases" aria-label={t.others}>
+        {products.filter((x) => x.id !== p.id).map((x) => <a class="chip" href={withBase(routes.product(lang, x.slug))}>{x.name}</a>)}
+      </nav>
+    </div>
+  </article>
+</Layout>

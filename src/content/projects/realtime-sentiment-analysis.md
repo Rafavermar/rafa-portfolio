@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Real-time sentiment pipeline with Spark, OpenAI, Kafka and Elasticsearch"
 description: "Streaming sentiment analysis pipeline using Spark, OpenAI, Kafka and Elasticsearch."
 image: "/images/work/realtime-sentiment-analysis.jpg"

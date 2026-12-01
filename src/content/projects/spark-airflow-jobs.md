@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Spark jobs orchestrated with Airflow"
 description: "Submitting Python and Scala Spark jobs through Airflow."
 image: "/images/work/spark-airflow-jobs.jpg"

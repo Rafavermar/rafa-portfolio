@@ -1,4 +1,8 @@
 ---
+kind: "lab"
+order: 4
+year: 2026
+descriptionEs: "Patrón de calidad de datos guiado por metadatos en Databricks, con SCD tipo 2 y comprobaciones asistidas por IA."
 title: "Agentic Data Quality on Databricks"
 description: "A metadata-driven data quality pattern on Databricks Free Edition, using AI-assisted checks while keeping the architecture close to production concepts."
 image: "/images/work/agentic-data-quality.jpg"

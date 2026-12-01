@@ -1,4 +1,4 @@
-﻿---
+---
 title: "FastAPI on EKS with Terraform"
 description: "Infrastructure and deployment notes for FastAPI microservices on AWS EKS."
 image: "/images/work/eks-terraform-fastapi.jpg"

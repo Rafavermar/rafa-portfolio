@@ -1,4 +1,8 @@
 ---
+kind: "lab"
+order: 1
+year: 2026
+descriptionEs: "Prueba de viabilidad reproducible en Databricks que une métricas gobernadas, paneles AI/BI y analítica conversacional con Genie."
 title: "Renewable operations analytics with Databricks Genie"
 description: "Reproducible Databricks proof of viability connecting governed metrics, AI/BI dashboards and conversational analytics."
 image: "/images/work/databricks-genie-demo.jpg"

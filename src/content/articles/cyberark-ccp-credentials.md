@@ -1,4 +1,5 @@
-﻿---
+---
+lang: "en"
 title: "Retrieving credentials from CyberArk CCP"
 date: "2024-03-28"
 source: "Medium"

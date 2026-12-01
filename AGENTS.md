@@ -4,16 +4,17 @@ Instructions for future AI coding agents working on this personal website.
 
 ## Product Direction
 
-- Preserve the minimal, senior, professional design language.
-- Keep the site light-first, readable, fast, accessible, and uncluttered.
-- Avoid flashy startup-style layouts, noisy animation, exaggerated claims, emojis, and buzzword-heavy copy.
-- Keep the tone expert, honest, practical, approachable, and evidence-based.
+- The owner approved the "concept F" direction (2026-12): readable section structure, square kinetic type (Saira) for names and headings, and one light Three.js scene on the home page only.
+- Keep it readable first: the scene is never the only way to reach information, and every visual has a text equivalent.
+- Motion stays subtle and respects `prefers-reduced-motion`; nothing hides content.
+- Keep the tone expert, honest, practical and evidence-based. No emojis, no buzzwords, no exaggerated claims.
+- Spanish copy is Spanish from Spain; technical terms used as-is in Spain (Databricks, pipelines, CI) stay in English.
 
 ## Architecture
 
 - Use Astro static generation.
 - Use TypeScript where it improves maintainability.
-- Use Tailwind CSS for styling.
+- Use plain CSS in `src/styles/site.css` (no CSS framework).
 - Keep dependencies minimal.
 - Prefer simple Markdown and JSON content over hardcoded component copy.
 - Keep profile data in `src/data/`.
@@ -24,7 +25,9 @@ Instructions for future AI coding agents working on this personal website.
 - Do not invent employers, clients, certifications, metrics, awards, or achievements.
 - Use explicit pending notes when information is missing.
 - Do not commit private source files such as raw CV exports, internal screenshots, confidential diagrams, credentials, or client material.
-- Only add a CV download when a public-safe version is explicitly provided.
+- The public CVs in `public/documents/` were approved by the owner; never add phone, e-mail or postal address.
+- Do not name consultancy clients; describe them generically (for example "a Dutch insurer").
+- Private products (Reveia, Takt, Lunar Atlas) never link to instances, private repositories, hostnames or user data.
 
 ## Change Discipline
 

@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Spring Boot and Kafka Streams data flow"
 description: "Kafka producer, stream processor and consumer built with Spring Boot."
 image: "/images/work/springboot-kafka-streams.jpg"

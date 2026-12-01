@@ -1,0 +1,169 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import ProductVisual from "../../components/ProductVisual.astro";
+import Stage from "../../components/Stage.astro";
+import { ui, routes, other, locales, type Lang } from "../../i18n/ui";
+import { products, productById, updates, experience, education, profile, getProjects, getArticles, getCertifications, certImage, projectDescription, year } from "../../lib/content";
+import { withBase } from "../../lib/paths";
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const projects = await getProjects();
+const oss = projects.filter((p) => p.data.kind === "oss");
+const labs = projects.filter((p) => p.data.kind === "lab");
+const archiveCount = projects.filter((p) => p.data.kind === "archive").length;
+const articles = await getArticles();
+const certs = await getCertifications();
+const work = [
+  ...oss.map((p) => ({ kind: "oss", title: p.data.title, sub: projectDescription(lang, p.data), meta: `${p.data.tags[0] ?? ""} · ${p.data.year ?? ""}`, href: withBase(routes.project(lang, p.id)), ext: false })),
+  ...labs.map((p) => ({ kind: "lab", title: p.data.title, sub: projectDescription(lang, p.data), meta: `Databricks · ${p.data.year ?? ""}`, href: withBase(routes.project(lang, p.id)), ext: false })),
+  ...articles.map((a) => ({ kind: "article", title: a.data.title, sub: a.data.summary, meta: `${year(a.data.date)} · ${a.data.lang.toUpperCase()}`, href: a.data.externalUrl ?? "#", ext: true })),
+];
+const kindColor = { oss: "hsl(240 70% 60%)", lab: "hsl(28 85% 55%)", article: "hsl(152 55% 45%)" } as Record<string, string>;
+const counts = { all: work.length, oss: oss.length, lab: labs.length, article: articles.length };
+---
+<Layout lang={lang} title={`${profile.name} · ${profile.role}`} description={profile.description[lang]} path={routes.home(lang)} alt={routes.home(other(lang))}>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="nm">
+      <div>
+        <div class="kick mono"><span><b aria-hidden="true">■</b> {profile.now[lang]}</span><span>{profile.place[lang]}</span></div>
+        <h1 class="name" id="nm"><span class="w" data-kinetic>Rafael Vera</span> <span class="w" data-kinetic>Marañón</span></h1>
+        <p class="role">Senior Data &amp; AI <span>Platform</span> Engineer</p>
+        <p class="pitch">{profile.pitch[lang]}</p>
+        <div class="ctas"><a class="btn pri" href="#products">{t.cta1}</a><button class="btn" type="button" data-pal>{t.search}<kbd>⌘K</kbd></button></div>
+      </div>
+      <figure class="scene" id="scene" data-caption-static={t.scapStatic}>
+        <div class="poster" aria-hidden="true"></div>
+        <canvas id="gl" aria-hidden="true"></canvas>
+        <div id="labels">
+          {products.map((p, i) => (
+            <a class={`lbl fb${p.id === "platform" ? " center" : ""}`} data-id={p.id} href={withBase(routes.product(lang, p.slug))} style={`--i:${i}`}>
+              <span class="tag"><b>{p.name}</b><small>{p.status[lang]}</small></span>
+            </a>
+          ))}
+        </div>
+        <figcaption class="caption mono" id="scap">{t.scap}</figcaption>
+      </figure>
+    </section>
+
+    <section class="sec" id="products" aria-labelledby="h-products">
+      <div class="sh rv"><span class="n">01</span><h2 id="h-products">{t.pH}</h2><p>{t.pP}</p></div>
+      <div class="cases">
+        {products.map((p) => (
+          <a class="case rv" href={withBase(routes.product(lang, p.slug))} style={`--h:${p.hue}`}>
+            <ProductVisual product={p} lang={lang} />
+            <div class="meta">
+              <div class="row"><h3 style={`view-transition-name:t-${p.id}`}>{p.name}</h3><span class="st"><i></i>{p.status[lang]}</span></div>
+              <p>{p.desc[lang]}</p>
+              <Stage stage={p.stage} lang={lang} />
+              <span class="more-hint">{t.openCase} →{p.private && <span class="acc-hint">{t.access}</span>}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="sec" id="updates" aria-labelledby="h-updates">
+      <div class="sh rv"><span class="n">02</span><h2 id="h-updates">{t.lH}</h2><p>{t.lP}</p></div>
+      <div class="chips" role="group" aria-label={lang === "es" ? "Filtrar por producto" : "Filter by product"} data-filter="updates">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">{t.all}<span>{updates.length}</span></button>
+        {products.map((p) => <button class="chip" type="button" data-f={p.id} aria-pressed="false">{p.name}<span>{updates.filter((u) => u.product === p.id).length}</span></button>)}
+      </div>
+      <div class="log rv">
+        <ul data-list="updates">
+          {updates.map((u) => {
+            const p = productById(u.product);
+            return (
+              <li data-k={u.product}>
+                <time class="d mono" datetime={u.date}>{u.date}</time>
+                <a class="p" href={withBase(routes.product(lang, p.slug))} style={`--h:${p.hue}`}><i></i>{p.name}</a>
+                <span>{u[lang]}</span>
+              </li>
+            );
+          })}
+        </ul>
+        <div class="src">{t.lSrc}</div>
+      </div>
+    </section>
+
+    <section class="sec" id="experience" aria-labelledby="h-xp">
+      <div class="sh rv"><span class="n">03</span><h2 id="h-xp">{t.xH}</h2><p>{t.xP}</p></div>
+      <div class="idx">
+        {experience.jobs.map((j) => (
+          <div class="job rv">
+            <div class="yr">{j.from === j.to[lang] ? j.from : `${j.from}–${j.to[lang]}`}</div>
+            <h3>{j.role}<small>{j.org} · {j.place[lang]}</small></h3>
+            <p>{j[lang]}<span class="stack mono">{j.stack}</span></p>
+          </div>
+        ))}
+        <div class="job minor rv">
+          <div class="yr">–2023</div>
+          <h3>{t.earlier}<small>{experience.earlier.orgs}</small></h3>
+          <p>{experience.earlier[lang]}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="work" aria-labelledby="h-work">
+      <div class="sh rv"><span class="n">04</span><h2 id="h-work">{t.wH}</h2><p>{t.wP}</p></div>
+      <div class="chips" role="group" aria-label={lang === "es" ? "Filtrar por tipo" : "Filter by type"} data-filter="work">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">{t.all}<span>{counts.all}</span></button>
+        {(["oss", "lab", "article"] as const).map((k) => <button class="chip" type="button" data-f={k} aria-pressed="false">{t.kinds[k]}<span>{counts[k]}</span></button>)}
+      </div>
+      <div class="grid" data-list="work">
+        {work.map((w) => (
+          <a class="card" href={w.href} data-k={w.kind} style={`--c:${kindColor[w.kind]}`} {...(w.ext ? { rel: "noopener" } : {})}>
+            <span class="k mono"><span class="t"><i></i>{t.kinds[w.kind as "oss"]}</span><span>{w.meta}</span></span>
+            <b>{w.title}</b>
+            <span class="s">{w.sub}</span>
+          </a>
+        ))}
+      </div>
+      <div class="arch"><span>{archiveCount} {t.archLead}</span><a href={withBase(routes.archive(lang))} class="mono">{t.archLink}</a></div>
+    </section>
+
+    <section class="sec" id="certifications" aria-labelledby="h-certs">
+      <div class="sh rv"><span class="n">05</span><h2 id="h-certs">{t.tH}</h2><p>{t.tP}</p></div>
+      <div class="ce">
+        <div>
+          <h3>{t.certH}</h3>
+          <div class="certs">
+            {certs.map((c) => (
+              <a class="cert" href={c.data.credentialUrl} rel="noopener">{certImage(c.data.image) && <Image src={certImage(c.data.image)!} alt="" width={48} height={48} densities={[1, 2]} loading="lazy" class="badge" />}<small>{c.data.issuer}</small><b>{c.data.name}</b><span>{t.cred} ↗</span></a>
+            ))}
+          </div>
+        </div>
+        <div>
+          <h3>{t.eduH}</h3>
+          <ul class="edu">
+            {education[lang].map((e) => <li><span><b>{e[0]}</b><small>{e[1]}</small></span><span class="y">{e[2]}</span></li>)}
+          </ul>
+          <div class="langs">{profile.languages[lang].map((l) => <span class="chip static">{l}</span>)}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="h-contact">
+      <div>
+        <span class="mono" style="color:var(--ink3)">06</span>
+        <h2 id="h-contact"><span data-kinetic>{t.cH}</span></h2>
+        <p class="pitch" style="margin-top:16px">{t.cP}</p>
+      </div>
+      <div>
+        <div class="links">{profile.links.map((l) => <a href={l.url} rel="me noopener">{l.label} <span aria-hidden="true">↗</span></a>)}</div>
+        <div class="cvrow">
+          <a class="btn pri" href={withBase(profile.cv[lang])} hreflang={lang}>CV · {lang.toUpperCase()} (PDF)</a>
+          <a class="btn" href={withBase(profile.cv[other(lang)])} hreflang={other(lang)}>CV · {other(lang).toUpperCase()} (PDF)</a>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    import "../../scripts/filters";
+    import "../../scripts/globe-loader";
+  </script>
+</Layout>

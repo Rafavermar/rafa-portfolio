@@ -1,4 +1,6 @@
 ---
+kind: "archive"
+order: 99
 title: "SmartCart master final project"
 description: "Final project for the Data Engineering and Architecture master's degree at EOI."
 image: "/images/work/smartcart-master-tfm.jpg"

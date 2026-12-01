@@ -1,0 +1,9 @@
+---
+import ProductCase from "../../../components/ProductCase.astro";
+import { products } from "../../../lib/content";
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+const { product } = Astro.props;
+---
+<ProductCase lang="es" product={product} />

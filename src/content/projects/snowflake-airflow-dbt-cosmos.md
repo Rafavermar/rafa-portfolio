@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Snowflake, Airflow, dbt and Cosmos data workflow"
 description: "Snowflake pipeline orchestrated with Airflow, dbt, Cosmos and Snowpark."
 image: "/images/work/snowflake-airflow-dbt-cosmos.jpg"

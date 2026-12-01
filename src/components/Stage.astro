@@ -1,0 +1,8 @@
+---
+import { ui, type Lang } from "../i18n/ui";
+interface Props { stage: number; lang: Lang }
+const { stage, lang } = Astro.props;
+const s = ui[lang].stages;
+---
+<div class="stg" role="img" aria-label={`${ui[lang].status}: ${s[stage]}`}>{[0, 1, 2, 3, 4].map((k) => <b class={k <= stage ? "on" : ""}></b>)}</div>
+<div class="stgl mono" aria-hidden="true"><span>{s[0]}</span><span>{s[stage]}</span><span>{s[4]}</span></div>

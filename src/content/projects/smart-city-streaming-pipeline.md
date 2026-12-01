@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Smart City real-time data engineering on AWS"
 description: "Real-time mobility pipeline using Kafka, Spark, S3, Glue, Redshift, Lambda and Power BI."
 image: "/images/work/smart-city-streaming-pipeline.png"

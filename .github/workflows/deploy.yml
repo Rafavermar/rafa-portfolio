@@ -39,6 +39,9 @@ jobs:
           SITE_URL: https://rafael-vera-maranon.com
           BASE_PATH: /
 
+      - name: Check links and private data in dist
+        run: node scripts/check-dist.mjs
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

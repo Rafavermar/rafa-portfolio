@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Foreign trade ETL"
 description: "An ETL project for foreign trade data using dlt, dbt, DuckDB and AWS."
 image: "/images/work/foreign-trade-etl.jpg"

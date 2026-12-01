@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Airbyte and PostgreSQL replication"
 description: "A data replication project focused on moving PostgreSQL data with Airbyte."
 image: "/images/work/airbyte-postgresql-replication.jpg"

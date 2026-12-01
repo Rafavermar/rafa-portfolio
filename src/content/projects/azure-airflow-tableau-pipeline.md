@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Python, Airflow, Azure and Tableau data pipeline"
 description: "End-to-end pipeline using Python extraction, Airflow orchestration, Azure services and Tableau analytics."
 image: "/images/work/azure-airflow-tableau-pipeline.jpg"

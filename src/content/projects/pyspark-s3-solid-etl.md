@@ -1,4 +1,4 @@
-﻿---
+---
 title: "PySpark ETL with S3 persistence"
 description: "A PySpark ETL project applying SOLID-oriented structure and AWS S3 persistence."
 image: "/images/work/pyspark-s3-solid-etl.jpg"

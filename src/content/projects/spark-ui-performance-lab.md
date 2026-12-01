@@ -1,4 +1,8 @@
 ---
+kind: "lab"
+order: 3
+year: 2026
+descriptionEs: "Laboratorio reproducible para diagnosticar problemas de rendimiento de Spark a partir de la evidencia de Spark UI."
 title: "Spark UI performance troubleshooting lab"
 description: "Reproducible Apache Spark lab for diagnosing performance issues through Spark Web UI evidence."
 image: "/images/work/spark-ui-performance-lab.png"

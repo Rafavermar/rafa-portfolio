@@ -1,0 +1,32 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import { ui, routes, other, type Lang } from "../i18n/ui";
+import { workImage, projectDescription, profile, getProjects } from "../lib/content";
+import { withBase } from "../lib/paths";
+
+interface Props { lang: Lang; project: Awaited<ReturnType<typeof getProjects>>[number] }
+const { lang, project } = Astro.props;
+const t = ui[lang];
+const d = project.data;
+const { Content } = await render(project);
+const img = workImage(d.image);
+const fields = [["context", d.context], ["problem", d.problem], ["solution", d.solution], ["impact", d.impact]] as const;
+---
+<Layout lang={lang} title={`${d.title} · ${profile.name}`} description={projectDescription(lang, d)} path={routes.project(lang, project.id)} alt={routes.project(other(lang), project.id)} active="work" ogType="article">
+  <article class="page proj wrap" style="max-width:960px">
+    <a class="back" href={withBase(routes.archive(lang))}>← {t.backArchive}</a>
+    <p class="mono" style="color:var(--ink3);margin:0 0 8px">{t.archiveKinds[d.kind]}{d.year ? ` · ${d.year}` : ""}</p>
+    <h1>{d.title}</h1>
+    <p class="lead">{projectDescription(lang, d)}</p>
+    {img && <Image class="hero-img" src={img} alt={`${d.title}: ${lang === "es" ? "diagrama de arquitectura" : "architecture diagram"}`} widths={[640, 960, 1280]} sizes="(max-width: 960px) 100vw, 920px" loading="eager" />}
+    {lang === "es" && <p class="langnote" lang="es">{t.langNote}</p>}
+    <div class="facts" lang="en">
+      {fields.filter(([, v]) => v).map(([k, v]) => <div><small>{t[k]}</small>{v}</div>)}
+    </div>
+    {d.stack.length > 0 && (<><h2 class="sub">{t.stack}</h2><div class="tagrow">{d.stack.map((s) => <span>{s}</span>)}</div></>)}
+    {d.links.length > 0 && (<><h2 class="sub">{t.links}</h2><div class="ctas" style="margin-top:8px">{d.links.map((l) => <a class="btn" href={l.url} rel="noopener">{l.label} ↗</a>)}</div></>)}
+    <div class="prose" lang="en"><Content /></div>
+  </article>
+</Layout>

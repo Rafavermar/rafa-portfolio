@@ -1,0 +1,63 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import { ui, routes, other, type Lang } from "../i18n/ui";
+import { getProjects, workImage, projectDescription, profile } from "../lib/content";
+import { withBase } from "../lib/paths";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const projects = await getProjects();
+const kinds = ["oss", "lab", "archive"] as const;
+const tags = [...new Set(projects.flatMap((p) => p.data.tags))].sort((a, b) => a.localeCompare(b));
+const topTags = tags.filter((tg) => projects.filter((p) => p.data.tags.includes(tg)).length >= 3);
+---
+<Layout lang={lang} title={`${t.archiveTitle} · ${profile.name}`} description={t.archiveLead} path={routes.archive(lang)} alt={routes.archive(other(lang))} active="work">
+  <div class="page wrap">
+    <a class="back" href={`${withBase(routes.home(lang))}#work`}>← {ui[lang].nav[3]}</a>
+    <h1>{t.archiveTitle}</h1>
+    <p class="lead">{t.archiveLead}</p>
+    <div class="chips" role="group" aria-label={lang === "es" ? "Filtrar por tipo" : "Filter by type"} data-afilter="kind">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">{t.archiveKinds.all}<span>{projects.length}</span></button>
+      {kinds.map((k) => <button class="chip" type="button" data-f={k} aria-pressed="false">{t.archiveKinds[k]}<span>{projects.filter((p) => p.data.kind === k).length}</span></button>)}
+    </div>
+    <div class="chips" role="group" aria-label={lang === "es" ? "Filtrar por tecnología" : "Filter by technology"} data-afilter="tag">
+      {topTags.map((tg) => <button class="chip" type="button" data-f={tg} aria-pressed="false">{tg}</button>)}
+    </div>
+    <div class="agrid">
+      {projects.map((p) => {
+        const img = workImage(p.data.image);
+        return (
+          <a class="acard" href={withBase(routes.project(lang, p.id))} data-kind={p.data.kind} data-tags={p.data.tags.join("|")}>
+            {img ? <Image src={img} alt="" widths={[360, 560]} sizes="(max-width: 860px) 100vw, 380px" loading="lazy" /> : <span></span>}
+            <span class="in">
+              <span class="tags mono">{t.archiveKinds[p.data.kind]}{p.data.year ? ` · ${p.data.year}` : ""}</span>
+              <b>{p.data.title}</b>
+              <span>{projectDescription(lang, p.data)}</span>
+            </span>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+  <script>
+    const st = { kind: "all", tag: "" };
+    const apply = () =>
+      document.querySelectorAll<HTMLElement>(".acard").forEach((c) => {
+        c.hidden = (st.kind !== "all" && c.dataset.kind !== st.kind) || (!!st.tag && !c.dataset.tags!.split("|").includes(st.tag));
+      });
+    document.querySelectorAll<HTMLElement>("[data-afilter]").forEach((g) =>
+      g.addEventListener("click", (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-f]");
+        if (!b) return;
+        const key = g.dataset.afilter as "kind" | "tag";
+        const was = b.getAttribute("aria-pressed") === "true";
+        g.querySelectorAll("[data-f]").forEach((x) => x.setAttribute("aria-pressed", "false"));
+        if (key === "tag") { st.tag = was ? "" : b.dataset.f!; b.setAttribute("aria-pressed", String(!was)); }
+        else { st.kind = b.dataset.f!; b.setAttribute("aria-pressed", "true"); }
+        apply();
+      }),
+    );
+  </script>
+</Layout>

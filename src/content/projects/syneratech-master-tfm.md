@@ -1,4 +1,6 @@
 ---
+kind: "archive"
+order: 99
 title: "Syneratech master final project"
 description: "Final project for the Big Data and Business Analytics master's degree at EOI."
 image: "/images/work/syneratech-master-tfm.png"

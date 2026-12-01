@@ -1,0 +1,137 @@
+---
+import "../styles/site.css";
+import sairaUrl from "../assets/fonts/saira-var-latin.woff2?url";
+import { ui, routes, sectionIds, type Lang } from "../i18n/ui";
+import { profile, searchIndex } from "../lib/content";
+import { withBase } from "../lib/paths";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Path of this page (without base), e.g. "/en/products/takt/". */
+  path: string;
+  /** Equivalent path in the other language. */
+  alt: string;
+  active?: (typeof sectionIds)[number];
+  ogType?: "website" | "article";
+  jsonld?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const { lang, title, description, path, alt, active, ogType = "website", jsonld = [], noindex = false } = Astro.props;
+const t = ui[lang];
+const site = Astro.site ?? new URL("https://rafael-vera-maranon.com");
+const abs = (p: string) => new URL(withBase(p), site).href;
+const enPath = lang === "en" ? path : alt;
+const esPath = lang === "es" ? path : alt;
+const home = withBase(routes.home(lang));
+const ogImage = abs(`/og/og-${lang}.png`);
+const index = await searchIndex(lang, withBase);
+const sectionLinks = t.nav.map((label, i) => ({ id: sectionIds[i], label, href: `${home}#${sectionIds[i]}` }));
+const baseLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": abs("/#person"),
+      name: profile.name,
+      jobTitle: profile.role,
+      url: abs(routes.home(lang)),
+      address: { "@type": "PostalAddress", addressLocality: "Málaga", addressCountry: "ES" },
+      knowsLanguage: ["es", "de", "en"],
+      sameAs: profile.links.map((l) => l.url),
+    },
+    { "@type": "WebSite", "@id": abs("/#website"), url: abs("/"), name: profile.name, inLanguage: ["en", "es"], publisher: { "@id": abs("/#person") } },
+    ...jsonld,
+  ],
+};
+---
+
+<!doctype html>
+<html lang={lang} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (function () {
+        var t = new URLSearchParams(location.search).get("theme");
+        if (!t) try { t = localStorage.getItem("pf-theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={abs(path)} />
+    <link rel="alternate" hreflang="en" href={abs(enPath)} />
+    <link rel="alternate" hreflang="es" href={abs(esPath)} />
+    <link rel="alternate" hreflang="x-default" href={abs(enPath)} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(path)} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${profile.name} · ${profile.role}`} />
+    <meta property="og:locale" content={lang === "en" ? "en_GB" : "es_ES"} />
+    <meta property="og:locale:alternate" content={lang === "en" ? "es_ES" : "en_GB"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content="#0d0e11" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
+    <link rel="preload" href={sairaUrl} as="font" type="font/woff2" crossorigin />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(baseLd)} />
+    <slot name="head" />
+  </head>
+  <body data-lang={lang}>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href={home}><i aria-hidden="true"></i>{profile.shortName}</a>
+        <nav class="sections" aria-label={lang === "es" ? "Secciones" : "Sections"}>
+          {sectionLinks.map((s) => <a href={s.href} data-sec={s.id} aria-current={s.id === active ? "true" : undefined}>{s.label}</a>)}
+        </nav>
+        <div class="tools">
+          <button class="search" type="button" data-pal aria-haspopup="dialog"><span class="t">{t.search}</span><kbd>⌘K</kbd></button>
+          <div class="langs-switch" role="group" aria-label={t.langLabel}>
+            <a class="lang" href={withBase(enPath)} hreflang="en" lang="en" data-set-lang="en" aria-current={lang === "en" ? "true" : undefined}>EN</a>
+            <a class="lang" href={withBase(esPath)} hreflang="es" lang="es" data-set-lang="es" aria-current={lang === "es" ? "true" : undefined}>ES</a>
+          </div>
+          <button type="button" data-toggle-theme data-to-light={t.themeToLight} data-to-dark={t.themeToDark} aria-label={t.themeToLight}>
+            <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+            <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+          </button>
+        </div>
+      </div>
+      <nav class="subnav" aria-label={lang === "es" ? "Secciones" : "Sections"}>
+        {sectionLinks.map((s) => <a href={s.href} data-sec={s.id} aria-current={s.id === active ? "true" : undefined}>{s.label}</a>)}
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="wrap">
+      <span>© 2026 {profile.name}</span>
+      <span>{profile.links.map((l, i) => <>{i > 0 && " · "}<a href={l.url} rel="me">{l.label}</a></>)}</span>
+      <span>{t.foot}</span>
+    </footer>
+    <dialog id="pal" aria-label={t.search}>
+      <div class="pal">
+        <input id="pq" type="search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="pl" aria-label={t.search} placeholder={t.ph} />
+        <ul id="pl" role="listbox" aria-label={t.search}></ul>
+        <div class="ft mono" aria-hidden="true"><span>↑↓</span><span>↵ {t.open}</span><span>esc</span></div>
+      </div>
+    </dialog>
+    <script is:inline type="application/json" id="search-data" set:html={JSON.stringify({ none: t.none, items: index })} />
+    <script>
+      import "../scripts/chrome";
+    </script>
+  </body>
+</html>

@@ -1,4 +1,8 @@
-﻿---
+---
+kind: "lab"
+order: 8
+year: 2024
+descriptionEs: "Machine learning y procesamiento distribuido con Spark en Databricks aplicados a datos de una desaladora."
 title: "SWRO desalination ML on Databricks"
 description: "Machine learning and distributed processing applied to desalination data using Spark on Databricks."
 image: "/images/work/swro-ml-databricks.jpg"

@@ -10,14 +10,24 @@ const base =
     ? `/${repositoryName}`
     : "/");
 
-const site =
-  process.env.SITE_URL ??
-  (process.env.GITHUB_REPOSITORY_OWNER
-    ? `https://${process.env.GITHUB_REPOSITORY_OWNER}.github.io`
-    : "https://example.com");
+const site = process.env.SITE_URL ?? "https://rafael-vera-maranon.com";
 
 export default defineConfig({
   site,
   base,
   trailingSlash: "always",
+  build: {
+    // The whole stylesheet is ~25 KiB: inlining it removes the render-blocking request.
+    inlineStylesheets: "always",
+  },
+  // Old single-language routes keep working (links from Medium, LinkedIn and search results).
+  redirects: {
+    "/projects/": "/en/projects/",
+    "/projects/[slug]": "/en/projects/[slug]",
+    "/about/": "/en/#experience",
+    "/writing/": "/en/#work",
+    "/certifications/": "/en/#certifications",
+    "/contact/": "/en/#contact",
+    "/expertise/": "/en/#experience",
+  },
 });
