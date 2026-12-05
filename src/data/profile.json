@@ -5,8 +5,8 @@
   "place": { "en": "Málaga, Spain · remote / hybrid", "es": "Málaga · remoto / híbrido" },
   "now": { "en": "Now building Reveia, Takt and Lunar Atlas", "es": "Ahora mismo: Reveia, Takt y Lunar Atlas" },
   "pitch": {
-    "en": "I stabilise production data platforms on Databricks, Azure and Fabric — and build my own products on a self-hosted platform run with supervised AI agents.",
-    "es": "Estabilizo plataformas de datos en producción con Databricks, Azure y Fabric, y desarrollo mis propios productos sobre una plataforma autoalojada que gestiono con agentes de IA supervisados."
+    "en": "I stabilise production data platforms on Databricks, AWS, Azure and Fabric — and build my own products on a self-hosted platform run with supervised AI agents.",
+    "es": "Estabilizo plataformas de datos en producción con Databricks, AWS, Azure y Fabric, y desarrollo mis propios productos sobre una plataforma autoalojada que gestiono con agentes de IA supervisados."
   },
   "description": {
     "en": "Senior Data & AI Platform Engineer in Málaga. Databricks, Azure and Microsoft Fabric in production, plus my own products: Reveia, Takt, Lunar Evidence Atlas and a self-hosted platform.",
