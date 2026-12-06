@@ -42,10 +42,13 @@ jobs:
       - name: Check links and private data in dist
         run: node scripts/check-dist.mjs
 
+      # Required by deploy-pages; kept one day because Actions artifact
+      # storage is one account-wide quota.
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+          retention-days: 1
 
   deploy:
     environment:
