@@ -4,8 +4,8 @@
     "status": { "en": "Beta · direct download", "es": "Beta · descarga directa" },
     "kind": { "en": "Android app · medication reminders", "es": "App Android · recordatorios de medicación" },
     "desc": {
-      "en": "Medication reminders for older adults, people with low vision and their caregivers. Notification, camera check, done — the patient’s data stays on their phone. Caregivers are in beta, with end-to-end encryption. It never diagnoses or changes doses.",
-      "es": "Recordatorios de medicación para personas mayores, con baja visión y sus cuidadores. Aviso, comprobación con la cámara y listo; los datos del paciente se quedan en su móvil. Los cuidadores están en beta, con cifrado de extremo a extremo. Nunca diagnostica ni cambia dosis."
+      "en": "Medication reminders for anyone on treatment, and for the people who care for them. Notification, camera check, done — the patient’s data stays on their phone. Caregivers are in beta, with end-to-end encryption. It never diagnoses or changes doses.",
+      "es": "Recordatorios de medicación para cualquiera con un tratamiento, y para quien le cuida. Aviso, comprobación con la cámara y listo; los datos del paciente se quedan en su móvil. Los cuidadores están en beta, con cifrado de extremo a extremo. Nunca diagnostica ni cambia dosis."
     },
     "flow": { "en": ["Notification", "Camera check", "Done"], "es": ["Aviso", "Cámara", "Listo"] },
     "stack": "React 19 · Capacitor 8 · on-device OCR",
