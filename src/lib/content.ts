@@ -14,7 +14,10 @@ type RawProduct = (typeof productsData)[number];
 export type Product = Omit<RawProduct, "beta"> & { slug: string; beta?: Beta };
 export const products: Product[] = productsData.map((p) => ({ ...p, slug: (p as { slug?: string }).slug ?? p.id, beta: (p as { beta?: Beta }).beta }));
 export const productById = (id: string) => products.find((p) => p.id === id)!;
-export const updates = [...updatesData].sort((a, b) => b.date.localeCompare(a.date));
+/** Optional link to a product's public page (never instances, hostnames or user data). */
+export type UpdateLink = { label: L; url: L };
+export type Update = Omit<(typeof updatesData)[number], "link"> & { link?: UpdateLink };
+export const updates: Update[] = [...(updatesData as Update[])].sort((a, b) => b.date.localeCompare(a.date));
 export const experience = experienceData;
 export const education = educationData;
 export { profile };

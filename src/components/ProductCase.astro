@@ -33,7 +33,7 @@ const ld = [{ "@type": "CreativeWork", name: p.name, description: p.desc[lang], 
       {log.length > 0 && (
         <>
           <h2>{t.recent}</h2>
-          <ul class="hl">{log.map((u) => <li><time class="mono" style="color:var(--ink3);margin-right:10px" datetime={u.date}>{u.date}</time>{u[lang]}</li>)}</ul>
+          <ul class="hl">{log.map((u) => <li><time class="mono" style="color:var(--ink3);margin-right:10px" datetime={u.date}>{u.date}</time>{u[lang]}{u.link && <> · <a href={u.link.url[lang]} rel="noopener">{u.link.label[lang]} ↗</a></>}</li>)}</ul>
         </>
       )}
       {p.beta ? (

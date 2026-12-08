@@ -81,7 +81,7 @@ const counts = { all: work.length, oss: oss.length, lab: labs.length, article: a
               <li data-k={u.product}>
                 <time class="d mono" datetime={u.date}>{u.date}</time>
                 <a class="p" href={withBase(routes.product(lang, p.slug))} style={`--h:${p.hue}`}><i></i>{p.name}</a>
-                <span>{u[lang]}</span>
+                <span>{u[lang]}{u.link && <> · <a href={u.link.url[lang]} rel="noopener">{u.link.label[lang]} ↗</a></>}</span>
               </li>
             );
           })}
