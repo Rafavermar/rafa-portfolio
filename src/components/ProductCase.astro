@@ -33,10 +33,15 @@ const ld = [{ "@type": "CreativeWork", name: p.name, description: p.desc[lang], 
       {log.length > 0 && (
         <>
           <h2>{t.recent}</h2>
-          <ul class="hl">{log.map((u) => <li><time class="mono" style="color:var(--ink3);margin-right:10px" datetime={u.date}>{u.date}</time>{u[lang]}</li>)}</ul>
+          <ul class="hl">{log.map((u) => <li><time class="mono" style="color:var(--ink3);margin-right:10px" datetime={u.date}>{u.date}</time>{u[lang]}{u.link && <> · <a href={u.link.url[lang]} rel="noopener">{u.link.label[lang]} ↗</a></>}</li>)}</ul>
         </>
       )}
-      {p.private && (
+      {p.beta ? (
+        <div class="access">
+          <div><b>{p.beta.title[lang]}</b><p>{p.beta.text[lang]}</p></div>
+          <div class="ctas" style="margin:0"><a class="btn pri" href={p.beta.download.url[lang]} rel="noopener">{p.beta.download.label[lang]} ↗</a><a class="btn" href={p.beta.site.url[lang]} rel="noopener">{p.beta.site.label[lang]} ↗</a></div>
+        </div>
+      ) : p.private && (
         <div class="access">
           <div><b>{t.access}</b><p>{t.accessP}</p></div>
           <div class="ctas" style="margin:0"><a class="btn pri" href={linkedin} rel="noopener">{t.accessLi} ↗</a><a class="btn" href={`${withBase(routes.home(lang))}#contact`}>{t.accessC}</a></div>

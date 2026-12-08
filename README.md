@@ -42,6 +42,7 @@ Updates are a hand-reviewed list in `src/data/updates.json`; they are not genera
 
 - `product` must be one of the ids in `src/data/products.json` (`reveia`, `takt`, `lunar`, `platform`).
 - Write what changed for a reader, not the pull-request title. Never include domains, hostnames, user data or internal details.
+- Optional `"link": { "label": { "en": …, "es": … }, "url": { "en": …, "es": … } }` points to a public product page (for example a beta download page), never to instances or private repositories.
 - The list is sorted by date at build time; the product case page shows its own entries.
 
 ## Products
