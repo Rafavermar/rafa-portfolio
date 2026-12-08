@@ -7,8 +7,12 @@ import educationData from "../data/education.json";
 import profile from "../data/profile.json";
 import { routes, ui, type Lang } from "../i18n/ui";
 
-export type Product = (typeof productsData)[number] & { slug: string };
-export const products: Product[] = productsData.map((p) => ({ ...p, slug: (p as { slug?: string }).slug ?? p.id }));
+type L = Record<Lang, string>;
+/** Public beta pages of a private product (download page and product website only). */
+export type Beta = { title: L; text: L; download: { label: L; url: L }; site: { label: L; url: L } };
+type RawProduct = (typeof productsData)[number];
+export type Product = Omit<RawProduct, "beta"> & { slug: string; beta?: Beta };
+export const products: Product[] = productsData.map((p) => ({ ...p, slug: (p as { slug?: string }).slug ?? p.id, beta: (p as { beta?: Beta }).beta }));
 export const productById = (id: string) => products.find((p) => p.id === id)!;
 export const updates = [...updatesData].sort((a, b) => b.date.localeCompare(a.date));
 export const experience = experienceData;

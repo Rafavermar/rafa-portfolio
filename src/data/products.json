@@ -1,17 +1,26 @@
 [
   {
-    "id": "reveia", "name": "Reveia", "stage": 2, "hue": 152, "private": true,
-    "status": { "en": "Preparing Google Play closed testing", "es": "Preparando la prueba cerrada en Google Play" },
-    "kind": { "en": "Android app · health companion", "es": "App Android · acompañamiento de salud" },
+    "id": "reveia", "name": "Reveia", "stage": 3, "hue": 152, "private": true,
+    "status": { "en": "Beta · direct download", "es": "Beta · descarga directa" },
+    "kind": { "en": "Android app · medication reminders", "es": "App Android · recordatorios de medicación" },
     "desc": {
-      "en": "A visual companion for following a prescribed medication plan, for older adults, people with low vision and their caregivers. Notification, camera check, done — offline-first. It never diagnoses or changes doses.",
-      "es": "Acompañante visual para seguir un tratamiento pautado por un profesional, pensado para personas mayores, con baja visión y sus cuidadores. Aviso, comprobación con la cámara y listo; funciona sin conexión. Nunca diagnostica ni cambia dosis."
+      "en": "Medication reminders for older adults, people with low vision and their caregivers. Notification, camera check, done — the patient’s data stays on their phone. Caregivers are in beta, with end-to-end encryption. It never diagnoses or changes doses.",
+      "es": "Recordatorios de medicación para personas mayores, con baja visión y sus cuidadores. Aviso, comprobación con la cámara y listo; los datos del paciente se quedan en su móvil. Los cuidadores están en beta, con cifrado de extremo a extremo. Nunca diagnostica ni cambia dosis."
     },
     "flow": { "en": ["Notification", "Camera check", "Done"], "es": ["Aviso", "Cámara", "Listo"] },
     "stack": "React 19 · Capacitor 8 · on-device OCR",
     "built": {
-      "en": ["React 19 + Capacitor 8 Android client with a synthetic, safety-bounded dose flow", "On-device, offline medication-box recognition (OCR and barcode)", "Bounded caregiver accounts and invitations; undo of the last confirmation", "Google Play readiness review with store listing and signing plan"],
-      "es": ["Cliente Android con React 19 y Capacitor 8, con un flujo de toma sintético y acotado", "Reconocimiento de la caja del medicamento en el propio móvil y sin conexión (OCR y código de barras)", "Cuentas e invitaciones para cuidadores con permisos limitados; deshacer la última toma", "Revisión de requisitos para Google Play, con ficha de la tienda y plan de firma"]
+      "en": ["React 19 + Capacitor 8 Android client with a synthetic, safety-bounded dose flow", "On-device, offline medication-box recognition (OCR and barcode)", "Caregiver accounts and invitations with limited permissions and end-to-end encryption (beta); undo of the last confirmation", "Beta available as a direct APK download and through Google Play internal testing"],
+      "es": ["Cliente Android con React 19 y Capacitor 8, con un flujo de toma sintético y acotado", "Reconocimiento de la caja del medicamento en el propio móvil y sin conexión (OCR y código de barras)", "Cuentas e invitaciones para cuidadores con permisos limitados y cifrado de extremo a extremo (beta); deshacer la última toma", "Beta disponible como descarga directa del APK y en la prueba interna de Google Play"]
+    },
+    "beta": {
+      "title": { "en": "Try the beta", "es": "Prueba la beta" },
+      "text": {
+        "en": "Download the APK directly, or ask to join Google Play internal testing from the download page. It is not on the public Play Store yet: Google requires an organisation account for medication management apps, and I am looking for a partner organisation.",
+        "es": "Descarga el APK directamente o pide acceso a la prueba interna de Google Play desde la página de descarga. Aún no está en la tienda pública: Google exige una cuenta de organización a las apps de gestión de medicación y busco una entidad colaboradora."
+      },
+      "download": { "label": { "en": "Download beta", "es": "Descargar beta" }, "url": { "en": "https://legal.rafavm.dev/reveia/en/download/", "es": "https://legal.rafavm.dev/reveia/descargar/" } },
+      "site": { "label": { "en": "Reveia website", "es": "Web de Reveia" }, "url": { "en": "https://reveia.rafavm.dev", "es": "https://reveia.rafavm.dev" } }
     }
   },
   {

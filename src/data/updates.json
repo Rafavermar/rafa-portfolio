@@ -1,4 +1,5 @@
 [
+  { "date": "2026-12-08", "product": "reveia", "en": "Beta available: direct APK download and Google Play internal testing", "es": "Beta disponible: descarga directa del APK y prueba interna de Google Play" },
   { "date": "2026-12-01", "product": "reveia", "en": "Undo the last dose confirmation for a few seconds, consistent with caregiver alerts", "es": "Ahora se puede deshacer la última toma durante unos segundos, en coherencia con los avisos al cuidador" },
   { "date": "2026-12-01", "product": "reveia", "en": "Google Play Data safety information updated for name search and on-device ML diagnostics", "es": "Actualizada la «Seguridad de los datos» de Google Play: búsqueda por nombre y diagnóstico de ML en el propio móvil" },
   { "date": "2026-12-01", "product": "platform", "en": "CI runs on an own ARM64 runner first; hosted minutes only for x86 work", "es": "La CI se ejecuta primero en un runner ARM64 propio; los minutos de GitHub quedan para las tareas x86" },
