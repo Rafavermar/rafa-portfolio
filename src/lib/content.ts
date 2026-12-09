@@ -10,13 +10,15 @@ import { routes, ui, type Lang } from "../i18n/ui";
 type L = Record<Lang, string>;
 /** Public beta pages of a private product (download page and product website only). */
 export type Beta = { title: L; text: L; download: { label: L; url: L }; site: { label: L; url: L } };
+/** Demo video served from public/ (paths without base), with captions and a text equivalent. */
+export type Demo = { src: string; poster: string; width: number; height: number; captions: L; title: L; label: L; steps: Record<Lang, string[]>; note: L; post?: UpdateLink };
 type RawProduct = (typeof productsData)[number];
-export type Product = Omit<RawProduct, "beta"> & { slug: string; beta?: Beta };
-export const products: Product[] = productsData.map((p) => ({ ...p, slug: (p as { slug?: string }).slug ?? p.id, beta: (p as { beta?: Beta }).beta }));
+export type Product = Omit<RawProduct, "beta" | "demo"> & { slug: string; beta?: Beta; demo?: Demo };
+export const products: Product[] = productsData.map((p) => ({ ...p, slug: (p as { slug?: string }).slug ?? p.id, beta: (p as { beta?: Beta }).beta, demo: (p as { demo?: Demo }).demo }));
 export const productById = (id: string) => products.find((p) => p.id === id)!;
-/** Optional link to a product's public page (never instances, hostnames or user data). */
+/** Optional links to a product's public page and to a public post about it (never instances, hostnames or user data). */
 export type UpdateLink = { label: L; url: L };
-export type Update = Omit<(typeof updatesData)[number], "link"> & { link?: UpdateLink };
+export type Update = Omit<(typeof updatesData)[number], "link" | "post"> & { link?: UpdateLink; post?: UpdateLink };
 export const updates: Update[] = [...(updatesData as Update[])].sort((a, b) => b.date.localeCompare(a.date));
 export const experience = experienceData;
 export const education = educationData;

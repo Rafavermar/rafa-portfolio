@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import ProductVisual from "./ProductVisual.astro";
 import Stage from "./Stage.astro";
-import { ui, routes, other, type Lang } from "../i18n/ui";
+import { ui, routes, other, locales, type Lang } from "../i18n/ui";
 import { products, updates, profile, type Product } from "../lib/content";
 import { withBase } from "../lib/paths";
 
@@ -26,6 +26,22 @@ const ld = [{ "@type": "CreativeWork", name: p.name, description: p.desc[lang], 
         <div><small>{t.status}</small>{t.stages[p.stage]}<Stage stage={p.stage} lang={lang} /></div>
         <div><small>{t.stack}</small>{p.stack}</div>
       </div>
+      {p.demo && (
+        <>
+          <h2 id="demo">{p.demo.title[lang]}</h2>
+          <div class="demo">
+            <video controls playsinline preload="none" poster={withBase(p.demo.poster)} width={p.demo.width} height={p.demo.height} aria-label={p.demo.label[lang]} aria-describedby="demo-note">
+              <source src={withBase(p.demo.src)} type="video/mp4" />
+              {[lang, ...locales.filter((l) => l !== lang)].map((l) => <track kind="subtitles" src={withBase(p.demo!.captions[l])} srclang={l} label={l === "es" ? "Español" : "English"} default={l === lang && lang !== "es"} />)}
+            </video>
+            <div>
+              <ol>{p.demo.steps[lang].map((s) => <li>{s}</li>)}</ol>
+              <p id="demo-note">{p.demo.note[lang]}</p>
+              {p.demo.post && <p><a href={p.demo.post.url[lang]} rel="noopener">{p.demo.post.label[lang]} ↗</a></p>}
+            </div>
+          </div>
+        </>
+      )}
       <h2>{t.built}</h2>
       <ul class="hl">{p.built[lang].map((x) => <li>{x}</li>)}</ul>
       <h2>{t.how}</h2>
@@ -33,7 +49,7 @@ const ld = [{ "@type": "CreativeWork", name: p.name, description: p.desc[lang], 
       {log.length > 0 && (
         <>
           <h2>{t.recent}</h2>
-          <ul class="hl">{log.map((u) => <li><time class="mono" style="color:var(--ink3);margin-right:10px" datetime={u.date}>{u.date}</time>{u[lang]}{u.link && <> · <a href={u.link.url[lang]} rel="noopener">{u.link.label[lang]} ↗</a></>}</li>)}</ul>
+          <ul class="hl">{log.map((u) => <li><time class="mono" style="color:var(--ink3);margin-right:10px" datetime={u.date}>{u.date}</time>{u[lang]}{u.link && <> · <a href={u.link.url[lang]} rel="noopener">{u.link.label[lang]} ↗</a></>}{u.post && <> · <a href={u.post.url[lang]} rel="noopener">{u.post.label[lang]} ↗</a></>}</li>)}</ul>
         </>
       )}
       {p.beta ? (

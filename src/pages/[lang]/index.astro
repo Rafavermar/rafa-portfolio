@@ -60,7 +60,7 @@ const counts = { all: work.length, oss: oss.length, lab: labs.length, article: a
               <div class="row"><h3 style={`view-transition-name:t-${p.id}`}>{p.name}</h3><span class="st"><i></i>{p.status[lang]}</span></div>
               <p>{p.desc[lang]}</p>
               <Stage stage={p.stage} lang={lang} />
-              <span class="more-hint">{t.openCase} →{p.private && <span class="acc-hint">{p.beta ? p.beta.title[lang] : t.access}</span>}</span>
+              <span class="more-hint">{p.demo ? t.openDemo : t.openCase} →{p.private && <span class="acc-hint">{p.beta ? p.beta.title[lang] : t.access}</span>}</span>
             </div>
           </a>
         ))}
@@ -81,7 +81,7 @@ const counts = { all: work.length, oss: oss.length, lab: labs.length, article: a
               <li data-k={u.product}>
                 <time class="d mono" datetime={u.date}>{u.date}</time>
                 <a class="p" href={withBase(routes.product(lang, p.slug))} style={`--h:${p.hue}`}><i></i>{p.name}</a>
-                <span>{u[lang]}{u.link && <> · <a href={u.link.url[lang]} rel="noopener">{u.link.label[lang]} ↗</a></>}</span>
+                <span>{u[lang]}{u.link && <> · <a href={u.link.url[lang]} rel="noopener">{u.link.label[lang]} ↗</a></>}{u.post && <> · <a href={u.post.url[lang]} rel="noopener">{u.post.label[lang]} ↗</a></>}</span>
               </li>
             );
           })}
