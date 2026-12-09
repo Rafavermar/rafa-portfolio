@@ -10,17 +10,32 @@
     "flow": { "en": ["Notification", "Camera check", "Done"], "es": ["Aviso", "Cámara", "Listo"] },
     "stack": "React 19 · Capacitor 8 · on-device OCR",
     "built": {
-      "en": ["React 19 + Capacitor 8 Android client with a synthetic, safety-bounded dose flow", "On-device, offline medication-box recognition (OCR and barcode)", "Caregiver accounts and invitations with limited permissions and end-to-end encryption (beta); undo of the last confirmation", "Beta available as a direct APK download and through Google Play internal testing"],
-      "es": ["Cliente Android con React 19 y Capacitor 8, con un flujo de toma sintético y acotado", "Reconocimiento de la caja del medicamento en el propio móvil y sin conexión (OCR y código de barras)", "Cuentas e invitaciones para cuidadores con permisos limitados y cifrado de extremo a extremo (beta); deshacer la última toma", "Beta disponible como descarga directa del APK y en la prueba interna de Google Play"]
+      "en": ["React 19 + Capacitor 8 Android client with a synthetic, safety-bounded dose flow", "Helps you check the medication box with the camera, on the phone and offline (OCR and barcode), even when the box is on its side", "Follows the font size set on the phone", "Caregiver accounts and invitations with limited permissions and end-to-end encryption (beta); undo of the last confirmation", "Version 1.0.1 in beta, available as a direct APK download and through Google Play internal testing"],
+      "es": ["Cliente Android con React 19 y Capacitor 8, con un flujo de toma sintético y acotado", "Ayuda a comprobar la caja del medicamento con la cámara, en el propio móvil y sin conexión (OCR y código de barras), también con la caja de lado", "Respeta el tamaño de letra del móvil", "Cuentas e invitaciones para cuidadores con permisos limitados y cifrado de extremo a extremo (beta); deshacer la última toma", "Versión 1.0.1 en beta, disponible como descarga directa del APK y en la prueba interna de Google Play"]
     },
     "beta": {
       "title": { "en": "Try the beta", "es": "Prueba la beta" },
       "text": {
-        "en": "Download the APK directly, or ask to join Google Play internal testing from the download page. It is not on the public Play Store yet: Google requires an organisation account for medication management apps, and I am looking for a partner organisation.",
-        "es": "Descarga el APK directamente o pide acceso a la prueba interna de Google Play desde la página de descarga. Aún no está en la tienda pública: Google exige una cuenta de organización a las apps de gestión de medicación y busco una entidad colaboradora."
+        "en": "Download the APK directly, or ask to join Google Play internal testing from the download page. It is not on the public Play Store yet: Google requires an organisation account for medication management apps, and I am looking for testers and for an organisation to publish it.",
+        "es": "Descarga el APK directamente o pide acceso a la prueba interna de Google Play desde la página de descarga. Aún no está en la tienda pública: Google exige una cuenta de organización a las apps de gestión de medicación y busco testers y una entidad que la publique."
       },
       "download": { "label": { "en": "Download beta", "es": "Descargar beta" }, "url": { "en": "https://legal.rafavm.dev/reveia/en/download/", "es": "https://legal.rafavm.dev/reveia/descargar/" } },
       "site": { "label": { "en": "Reveia website", "es": "Web de Reveia" }, "url": { "en": "https://reveia.rafavm.dev", "es": "https://reveia.rafavm.dev" } }
+    },
+    "demo": {
+      "src": "/media/reveia/reveia-demo.mp4", "poster": "/media/reveia/reveia-demo-poster.webp", "width": 720, "height": 900,
+      "captions": { "en": "/media/reveia/reveia-demo.en.vtt", "es": "/media/reveia/reveia-demo.es.vtt" },
+      "post": { "label": { "en": "LinkedIn post (in Spanish)", "es": "Publicación en LinkedIn" }, "url": { "en": "https://www.linkedin.com/posts/rafael-vera-mara%C3%B1%C3%B3n_android-desarrollodesoftware-saluddigital-ugcPost-7536539621632098304-SKo-/", "es": "https://www.linkedin.com/posts/rafael-vera-mara%C3%B1%C3%B3n_android-desarrollodesoftware-saluddigital-ugcPost-7536539621632098304-SKo-/" } },
+      "title": { "en": "See it working", "es": "Así funciona" },
+      "label": { "en": "Reveia demo video, 57 seconds", "es": "Vídeo demo de Reveia, 57 segundos" },
+      "steps": {
+        "en": ["Ten minutes before the dose, a notification lets you get the box ready.", "If the camera sees a different box, the app says so on screen and out loud.", "When it looks like your box but it is not time yet, it does not let you confirm.", "At the scheduled time you check the box again, confirm the dose yourself, and it is recorded."],
+        "es": ["Diez minutos antes de la toma, un aviso te deja ir preparando la caja.", "Si la cámara ve otra caja, la app te lo dice en pantalla y en voz alta.", "Cuando parece la tuya pero aún no es la hora, todavía no te deja confirmar.", "A la hora de la toma vuelves a comprobar la caja, la confirmas tú y queda registrada."]
+      },
+      "note": {
+        "en": "57 seconds, recorded with the real app on a Samsung S22; only the wait between the two parts was cut. The audio and the on-screen text are in Spanish, with English subtitles. Box serial codes are blurred. Reveia helps you check the box: always check the medicine and the dose yourself.",
+        "es": "57 segundos, grabado con la app real en un Samsung S22; solo se ha quitado la espera entre las dos partes. Con subtítulos en español y en inglés. Los códigos de serie de las cajas están difuminados. Reveia ayuda a comprobar la caja: comprueba siempre tú el medicamento y la dosis."
+      }
     }
   },
   {
