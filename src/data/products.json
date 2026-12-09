@@ -4,21 +4,21 @@
     "status": { "en": "Beta · direct download", "es": "Beta · descarga directa" },
     "kind": { "en": "Android app · medication reminders", "es": "App Android · recordatorios de medicación" },
     "desc": {
-      "en": "From prescription to calendar: take a photo or enter it by hand, review it, and Reveia reminds you of each dose and helps you check the box. For anyone on treatment; the patient’s data stays on their phone. Caregivers are in beta, with end-to-end encryption. It never diagnoses or changes doses.",
-      "es": "De la receta al calendario: haces una foto o la introduces a mano, la revisas y Reveia te avisa de cada toma y te ayuda a comprobar la caja. Para cualquiera con un tratamiento; los datos del paciente se quedan en su móvil. Los cuidadores están en beta, con cifrado de extremo a extremo. Nunca diagnostica ni cambia dosis."
+      "en": "From printed prescription to calendar: take a photo or enter it by hand, review it, and Reveia reminds you of each dose and helps you check the box. For anyone on treatment; the patient’s data stays on their phone. Caregivers are in beta, with end-to-end encryption. It never diagnoses or changes doses.",
+      "es": "De la receta impresa al calendario: haces una foto o la introduces a mano, la revisas y Reveia te avisa de cada toma y te ayuda a comprobar la caja. Para cualquiera con un tratamiento; los datos del paciente se quedan en su móvil. Los cuidadores están en beta, con cifrado de extremo a extremo. Nunca diagnostica ni cambia dosis."
     },
     "flow": { "en": ["Prescription", "Calendar", "Reminder", "Box", "Record"], "es": ["Receta", "Calendario", "Aviso", "Caja", "Registro"] },
     "how": {
       "steps": {
         "en": [
-          "Take a photo, choose one from your gallery or copy the instructions by hand. The phone reads the text and you check every medicine, dose and time against the original. Nothing is activated until you press “This is correct”.",
+          "Take a photo of the printed prescription, choose one from your gallery or type in the instructions. The phone reads printed text, not handwriting; you review and confirm every medicine, dose and time against the original. Nothing is activated until you press “This is correct”.",
           "With the schedule you have reviewed, Reveia fills in the dose calendar, day by day. Medicines marked “Only if I need it” have no set time.",
           "Ten minutes before each dose, a notification on the phone lets you get the box ready.",
           "The camera helps you check that it looks like the medicine due. If you do not have the box, you can confirm without the camera.",
           "You confirm that you have taken it, and the calendar shows the dose as “Confirmed”. If you pressed by mistake, you have a few seconds to undo it."
         ],
         "es": [
-          "Hazle una foto, elígela de la galería o copia las indicaciones a mano. El móvil lee el texto y tú compruebas cada medicamento, dosis y hora con la receta original. Nada se activa hasta que pulsas «Es correcto».",
+          "Haz una foto de la receta impresa, elígela de la galería o escribe tú las indicaciones. El móvil lee texto impreso, no manuscrito; tú revisas y confirmas cada medicamento, dosis y hora con la receta original. Nada se activa hasta que pulsas «Es correcto».",
           "Con la pauta que has revisado, Reveia rellena el calendario de tomas, día a día. Lo que tomas solo «Si lo necesito» no lleva hora.",
           "Diez minutos antes de cada toma, un aviso en el móvil te deja ir preparando la caja.",
           "La cámara te ayuda a comprobar que parece el medicamento que toca. Si no tienes la caja, puedes confirmar sin cámara.",
@@ -37,8 +37,8 @@
     },
     "stack": "React 19 · Capacitor 8 · on-device OCR",
     "built": {
-      "en": ["Android app built with React 19 and Capacitor 8", "Add a treatment from a photo of the prescription, a gallery image or by hand: the text is read on the phone and you review it before activating it", "Dose calendar and on-phone reminders, created from the schedule you have reviewed", "Helps you check the medication box with the camera, on the phone and offline (OCR and barcode), even when the box is on its side", "Follows the font size set on the phone", "Caregiver accounts and invitations with limited permissions and end-to-end encryption (beta); undo of the last confirmation", "Version 1.0.1 in beta, available as a direct APK download and through Google Play internal testing"],
-      "es": ["App Android con React 19 y Capacitor 8", "Alta del tratamiento con una foto de la receta, una imagen de la galería o a mano: el texto se lee en el propio móvil y lo revisas antes de activarlo", "Calendario de tomas y avisos en el móvil, creados a partir de la pauta que has revisado", "Ayuda a comprobar la caja del medicamento con la cámara, en el propio móvil y sin conexión (OCR y código de barras), también con la caja de lado", "Respeta el tamaño de letra del móvil", "Cuentas e invitaciones para cuidadores con permisos limitados y cifrado de extremo a extremo (beta); deshacer la última toma", "Versión 1.0.1 en beta, disponible como descarga directa del APK y en la prueba interna de Google Play"]
+      "en": ["Android app built with React 19 and Capacitor 8", "Add a treatment from a photo of the printed prescription (handwriting is not read), a gallery image or by hand: the text is read on the phone, and you review and confirm every detail before activating it", "Dose calendar and on-phone reminders, created from the schedule you have reviewed", "Helps you check the medication box with the camera, on the phone and offline (OCR and barcode), even when the box is on its side", "Follows the font size set on the phone", "Caregiver accounts and invitations with limited permissions and end-to-end encryption (beta); undo of the last confirmation", "Version 1.0.2 in beta, available as a direct APK download and through Google Play internal testing"],
+      "es": ["App Android con React 19 y Capacitor 8", "Alta del tratamiento con una foto de la receta impresa (no lee las manuscritas), una imagen de la galería o a mano: el texto se lee en el propio móvil, y revisas y confirmas cada dato antes de activarlo", "Calendario de tomas y avisos en el móvil, creados a partir de la pauta que has revisado", "Ayuda a comprobar la caja del medicamento con la cámara, en el propio móvil y sin conexión (OCR y código de barras), también con la caja de lado", "Respeta el tamaño de letra del móvil", "Cuentas e invitaciones para cuidadores con permisos limitados y cifrado de extremo a extremo (beta); deshacer la última toma", "Versión 1.0.2 en beta, disponible como descarga directa del APK y en la prueba interna de Google Play"]
     },
     "beta": {
       "title": { "en": "Try the beta", "es": "Prueba la beta" },
