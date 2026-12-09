@@ -1,9 +1,10 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import ProductVisual from "./ProductVisual.astro";
 import Stage from "./Stage.astro";
 import { ui, routes, other, locales, type Lang } from "../i18n/ui";
-import { products, updates, profile, type Product } from "../lib/content";
+import { products, productImage, updates, profile, type Product } from "../lib/content";
 import { withBase } from "../lib/paths";
 
 interface Props { lang: Lang; product: Product }
@@ -26,6 +27,26 @@ const ld = [{ "@type": "CreativeWork", name: p.name, description: p.desc[lang], 
         <div><small>{t.status}</small>{t.stages[p.stage]}<Stage stage={p.stage} lang={lang} /></div>
         <div><small>{t.stack}</small>{p.stack}</div>
       </div>
+      {p.how && (
+        <>
+          <h2 id="how">{t.how}</h2>
+          <div class="how">
+            <div>
+              <ol>{p.how.steps[lang].map((s, i) => <li><b>{p.flow[lang][i]}</b>{s}</li>)}</ol>
+              <p>{p.how.note[lang]}</p>
+            </div>
+            <div class="shots">
+              {p.how.shots.map((s) => (
+                <figure>
+                  <Image src={productImage(s.image)} format="webp" width={720} widths={[240, 360, 480, 720]} sizes="(max-width: 860px) 45vw, 190px" alt={s.alt[lang]} loading="lazy" />
+                  <figcaption>{s.caption[lang]}</figcaption>
+                </figure>
+              ))}
+              <p>{p.how.shotsNote[lang]}</p>
+            </div>
+          </div>
+        </>
+      )}
       {p.demo && (
         <>
           <h2 id="demo">{p.demo.title[lang]}</h2>
@@ -44,8 +65,12 @@ const ld = [{ "@type": "CreativeWork", name: p.name, description: p.desc[lang], 
       )}
       <h2>{t.built}</h2>
       <ul class="hl">{p.built[lang].map((x) => <li>{x}</li>)}</ul>
-      <h2>{t.how}</h2>
-      <div class="flowl">{p.flow[lang].map((s, i) => <><span>{s}</span>{i < p.flow[lang].length - 1 && <span aria-hidden="true" style="border:0;background:none;padding:0">→</span>}</>)}</div>
+      {!p.how && (
+        <>
+          <h2>{t.how}</h2>
+          <div class="flowl">{p.flow[lang].map((s, i) => <><span>{s}</span>{i < p.flow[lang].length - 1 && <span aria-hidden="true" style="border:0;background:none;padding:0">→</span>}</>)}</div>
+        </>
+      )}
       {log.length > 0 && (
         <>
           <h2>{t.recent}</h2>
