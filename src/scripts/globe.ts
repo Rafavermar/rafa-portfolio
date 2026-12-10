@@ -190,10 +190,11 @@ export function mountGlobe(sceneEl: HTMLElement, lowPower = false) {
     return { x: ((v3.x + 1) / 2) * W, y: ((1 - v3.y) / 2) * H, z };
   };
   /* layout is read only on resize/font load, never inside the frame loop */
-  let W = 1, H = 1;
+  let W = 1, H = 1, X = 0; /* X: distance from the scene to the left edge of the screen */
   function resize() {
     const w = sceneEl.clientWidth, h = sceneEl.clientHeight;
     W = cv.clientWidth || w; H = cv.clientHeight || h;
+    X = sceneEl.getBoundingClientRect().left;
     r.setSize(w, h, false);
     cam.aspect = w / h;
     cam.updateProjectionMatrix();
@@ -210,6 +211,7 @@ export function mountGlobe(sceneEl: HTMLElement, lowPower = false) {
       if (o.moon) { const behind = s.z < 0 && Math.hypot(s.x - W / 2, s.y - H / 2) < R * 1.05; o.vis = behind ? 0 : 1; }
       else o.vis = s.z > 0.25 ? 1 : 0; /* only the visible face */
       o.left = s.x > W * 0.6 || (!!o.moon && s.x > W * 0.3);
+      if (X + s.x - 14 - o.w < 8) o.left = false; /* no room on the left: keep the whole label on screen */
       o.bx = o.left ? s.x - 14 - o.w : s.x + 14;
       o.by = s.y - o.h / 2;
       o.anchor = [s.x, s.y];

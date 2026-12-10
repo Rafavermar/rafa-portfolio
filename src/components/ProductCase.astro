@@ -88,7 +88,7 @@ const ld = [{ "@type": "CreativeWork", name: p.name, description: p.desc[lang], 
           <div><b>{p.beta.title[lang]}</b><p>{p.beta.text[lang]}</p></div>
           <div class="ctas" style="margin:0"><a class="btn pri" href={p.beta.download.url[lang]} rel="noopener">{p.beta.download.label[lang]} ↗</a><a class="btn" href={p.beta.site.url[lang]} rel="noopener">{p.beta.site.label[lang]} ↗</a></div>
         </div>
-      ) : p.private && (
+      ) : p.access && (
         <div class="access">
           <div><b>{t.access}</b><p>{t.accessP}</p></div>
           <div class="ctas" style="margin:0"><a class="btn pri" href={linkedin} rel="noopener">{t.accessLi} ↗</a><a class="btn" href={`${withBase(routes.home(lang))}#contact`}>{t.accessC}</a></div>

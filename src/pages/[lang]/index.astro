@@ -60,7 +60,7 @@ const counts = { all: work.length, oss: oss.length, lab: labs.length, article: a
               <div class="row"><h3 style={`view-transition-name:t-${p.id}`}>{p.name}</h3><span class="st"><i></i>{p.status[lang]}</span></div>
               <p>{p.desc[lang]}</p>
               <Stage stage={p.stage} lang={lang} />
-              <span class="more-hint">{p.demo ? t.openDemo : t.openCase} →{p.private && <span class="acc-hint">{p.beta ? p.beta.title[lang] : t.access}</span>}</span>
+              <span class="more-hint">{p.demo ? t.openDemo : t.openCase} →{(p.beta || p.access) && <span class="acc-hint">{p.beta ? p.beta.title[lang] : t.access}</span>}</span>
             </div>
           </a>
         ))}

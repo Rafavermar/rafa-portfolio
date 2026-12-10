@@ -47,7 +47,7 @@ Updates are a hand-reviewed list in `src/data/updates.json`; they are not genera
 
 ## Products
 
-`src/data/products.json` holds each product's status, stage (0 = idea … 4 = running), description, flow and "what exists today" in both languages. `private: true` shows "Request access / Pedir acceso", which points to a LinkedIn message or the contact section; private products never link to instances or repositories.
+`src/data/products.json` holds each product's status, stage (0 = idea … 4 = running), description, flow and "what exists today" in both languages. `private: true` shows "Request access / Pedir acceso", which points to a LinkedIn message or the contact section; add `"access": false` to hide it on the card and the case page. Private products never link to instances or repositories.
 
 ## Add A Project
 
