@@ -3,14 +3,14 @@
   "shortName": "Rafael Vera",
   "role": "Senior Data & AI Platform Engineer",
   "place": { "en": "Málaga, Spain · remote / hybrid", "es": "Málaga · remoto / híbrido" },
-  "now": { "en": "Now building Reveia, Takt and Lunar Atlas", "es": "Ahora mismo: Reveia, Takt y Lunar Atlas" },
+  "now": { "en": "Building Reveia, Takt, Quorum Radar and Lunar Atlas", "es": "Ahora: Reveia, Takt, Quorum Radar y Lunar Atlas" },
   "pitch": {
     "en": "I stabilise production data platforms on Databricks, AWS, Azure and Fabric — and build my own products on a self-hosted platform run with supervised AI agents.",
     "es": "Estabilizo plataformas de datos en producción con Databricks, AWS, Azure y Fabric, y desarrollo mis propios productos sobre una plataforma autoalojada que gestiono con agentes de IA supervisados."
   },
   "description": {
-    "en": "Senior Data & AI Platform Engineer in Málaga. Databricks, AWS, Azure and Microsoft Fabric in production, plus my own products: Reveia, Takt, Lunar Evidence Atlas and a self-hosted platform.",
-    "es": "Senior Data & AI Platform Engineer en Málaga. Databricks, AWS, Azure y Microsoft Fabric en producción, y mis propios productos: Reveia, Takt, Lunar Evidence Atlas y una plataforma autoalojada."
+    "en": "Senior Data & AI Platform Engineer in Málaga. Databricks, AWS, Azure and Microsoft Fabric in production, plus my own products: Reveia, Takt, Quorum Radar, Lunar Evidence Atlas and a self-hosted platform.",
+    "es": "Senior Data & AI Platform Engineer en Málaga. Databricks, AWS, Azure y Microsoft Fabric en producción, y mis propios productos: Reveia, Takt, Quorum Radar, Lunar Evidence Atlas y una plataforma autoalojada."
   },
   "links": [
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/rafael-vera-mara%C3%B1%C3%B3n/" },

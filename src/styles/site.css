@@ -84,6 +84,8 @@ section.sec{padding:96px 0 0}
 /* products */
 .cases{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .case{display:grid;text-decoration:none;color:inherit;cursor:pointer;background:var(--sf);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;grid-template-rows:auto 1fr;transition:transform .35s var(--ease),border-color .25s}
+/* odd number of products: the last card takes the whole row, side by side */
+@media (min-width:861px){.case:last-child:nth-child(odd){grid-column:1/-1;grid-template:auto/1fr 1fr}.case:last-child:nth-child(odd) .vis{height:100%;min-height:210px}}
 .case:hover{transform:translateY(-3px);border-color:hsl(var(--h) 60% 55% / .6)}
 
 .vis{height:210px;position:relative;overflow:hidden;background:hsl(var(--h) 70% 94%)}

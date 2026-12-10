@@ -33,12 +33,12 @@ const ld = [{ "@type": "CreativeWork", name: p.name, description: p.desc[lang], 
           <div class="how">
             <div>
               <ol>{p.how.steps[lang].map((s, i) => <li><b>{p.flow[lang][i]}</b>{s}</li>)}</ol>
-              <p>{p.how.note[lang]}</p>
+              {p.how.note && <p>{p.how.note[lang]}</p>}
             </div>
             <div class="shots">
               {p.how.shots.map((s) => (
                 <figure>
-                  <Image src={productImage(s.image)} format="webp" width={720} widths={[240, 360, 480, 720]} sizes="(max-width: 860px) 45vw, 190px" alt={s.alt[lang]} loading="lazy" />
+                  <Image src={productImage(typeof s.image === "string" ? s.image : s.image[lang])} format="webp" width={720} widths={[240, 360, 480, 720]} sizes="(max-width: 860px) 45vw, 190px" alt={s.alt[lang]} loading="lazy" />
                   <figcaption>{s.caption[lang]}</figcaption>
                 </figure>
               ))}
@@ -71,6 +71,12 @@ const ld = [{ "@type": "CreativeWork", name: p.name, description: p.desc[lang], 
           <div class="flowl">{p.flow[lang].map((s, i) => <><span>{s}</span>{i < p.flow[lang].length - 1 && <span aria-hidden="true" style="border:0;background:none;padding:0">→</span>}</>)}</div>
         </>
       )}
+      {p.limits && (
+        <>
+          <h2>{t.limits}</h2>
+          <ul class="hl">{p.limits[lang].map((x) => <li>{x}</li>)}</ul>
+        </>
+      )}
       {log.length > 0 && (
         <>
           <h2>{t.recent}</h2>
@@ -82,7 +88,7 @@ const ld = [{ "@type": "CreativeWork", name: p.name, description: p.desc[lang], 
           <div><b>{p.beta.title[lang]}</b><p>{p.beta.text[lang]}</p></div>
           <div class="ctas" style="margin:0"><a class="btn pri" href={p.beta.download.url[lang]} rel="noopener">{p.beta.download.label[lang]} ↗</a><a class="btn" href={p.beta.site.url[lang]} rel="noopener">{p.beta.site.label[lang]} ↗</a></div>
         </div>
-      ) : p.private && (
+      ) : p.access && (
         <div class="access">
           <div><b>{t.access}</b><p>{t.accessP}</p></div>
           <div class="ctas" style="margin:0"><a class="btn pri" href={linkedin} rel="noopener">{t.accessLi} ↗</a><a class="btn" href={`${withBase(routes.home(lang))}#contact`}>{t.accessC}</a></div>

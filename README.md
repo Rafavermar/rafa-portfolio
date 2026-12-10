@@ -40,14 +40,14 @@ Updates are a hand-reviewed list in `src/data/updates.json`; they are not genera
 { "date": "2026-12-05", "product": "takt", "en": "Short sentence in English", "es": "Frase breve en español de España" }
 ```
 
-- `product` must be one of the ids in `src/data/products.json` (`reveia`, `takt`, `lunar`, `platform`).
+- `product` must be one of the ids in `src/data/products.json` (`reveia`, `takt`, `quorum`, `lunar`, `platform`).
 - Write what changed for a reader, not the pull-request title. Never include domains, hostnames, user data or internal details.
 - Optional `"link": { "label": { "en": …, "es": … }, "url": { "en": …, "es": … } }` points to a public product page (for example a beta download page), never to instances or private repositories.
 - The list is sorted by date at build time; the product case page shows its own entries.
 
 ## Products
 
-`src/data/products.json` holds each product's status, stage (0 = idea … 4 = running), description, flow and "what exists today" in both languages. `private: true` shows "Request access / Pedir acceso", which points to a LinkedIn message or the contact section; private products never link to instances or repositories.
+`src/data/products.json` holds each product's status, stage (0 = idea … 4 = running), description, flow and "what exists today" in both languages. `private: true` shows "Request access / Pedir acceso", which points to a LinkedIn message or the contact section; add `"access": false` to hide it on the card and the case page. Private products never link to instances or repositories.
 
 ## Add A Project
 

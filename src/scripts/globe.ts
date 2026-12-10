@@ -50,10 +50,11 @@ export function mountGlobe(sceneEl: HTMLElement, lowPower = false) {
   const u1 = { uPR: { value: r.getPixelRatio() }, uSun: { value: SUN }, uDot: { value: css("--ink") }, uBase: { value: 0.08 }, uMix: { value: 0 } };
   G.add(new Points(g1, new ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: u1, transparent: true, depthWrite: false })));
 
-  const hues: Record<string, number> = { reveia: 152, takt: 28, lunar: 220, platform: 268 };
+  const hues: Record<string, number> = { reveia: 152, takt: 28, quorum: 184, lunar: 220, platform: 268 };
   const MK = [
     { id: "platform", lat: 0, lon: 0, center: true },
     { id: "takt", lat: 24, lon: -28 },
+    { id: "quorum", lat: 2, lon: -40 },
     { id: "reveia", lat: -26, lon: 22 },
   ].map((m) => {
     const a = (m.lat * Math.PI) / 180, b = (m.lon * Math.PI) / 180;
@@ -189,10 +190,11 @@ export function mountGlobe(sceneEl: HTMLElement, lowPower = false) {
     return { x: ((v3.x + 1) / 2) * W, y: ((1 - v3.y) / 2) * H, z };
   };
   /* layout is read only on resize/font load, never inside the frame loop */
-  let W = 1, H = 1;
+  let W = 1, H = 1, X = 0; /* X: distance from the scene to the left edge of the screen */
   function resize() {
     const w = sceneEl.clientWidth, h = sceneEl.clientHeight;
     W = cv.clientWidth || w; H = cv.clientHeight || h;
+    X = sceneEl.getBoundingClientRect().left;
     r.setSize(w, h, false);
     cam.aspect = w / h;
     cam.updateProjectionMatrix();
@@ -209,6 +211,7 @@ export function mountGlobe(sceneEl: HTMLElement, lowPower = false) {
       if (o.moon) { const behind = s.z < 0 && Math.hypot(s.x - W / 2, s.y - H / 2) < R * 1.05; o.vis = behind ? 0 : 1; }
       else o.vis = s.z > 0.25 ? 1 : 0; /* only the visible face */
       o.left = s.x > W * 0.6 || (!!o.moon && s.x > W * 0.3);
+      if (X + s.x - 14 - o.w < 8) o.left = false; /* no room on the left: keep the whole label on screen */
       o.bx = o.left ? s.x - 14 - o.w : s.x + 14;
       o.by = s.y - o.h / 2;
       o.anchor = [s.x, s.y];

@@ -12,11 +12,11 @@ type L = Record<Lang, string>;
 export type Beta = { title: L; text: L; download: { label: L; url: L }; site: { label: L; url: L } };
 /** Demo video served from public/ (paths without base), with captions and a text equivalent. */
 export type Demo = { src: string; poster: string; width: number; height: number; captions: L; title: L; label: L; steps: Record<Lang, string[]>; note: L; post?: UpdateLink };
-/** Whole product flow: one sentence per `flow` step, plus optional real screens (src/assets/products, sample data only). */
-export type How = { steps: Record<Lang, string[]>; note: L; shots: { image: string; caption: L; alt: L }[]; shotsNote: L };
+/** Whole product flow: one sentence per `flow` step, plus optional real screens (src/assets/products, sample data only; one image, or one per language). */
+export type How = { steps: Record<Lang, string[]>; note?: L; shots: { image: string | L; caption: L; alt: L }[]; shotsNote: L };
 type RawProduct = (typeof productsData)[number];
-export type Product = Omit<RawProduct, "beta" | "demo" | "how"> & { slug: string; how?: How; beta?: Beta; demo?: Demo };
-export const products: Product[] = productsData.map((p) => ({ ...p, slug: (p as { slug?: string }).slug ?? p.id, beta: (p as { beta?: Beta }).beta, demo: (p as { demo?: Demo }).demo, how: (p as { how?: How }).how }));
+export type Product = Omit<RawProduct, "beta" | "demo" | "how" | "limits" | "access"> & { slug: string; /** Offer "Request access" (private products only). */ access: boolean; how?: How; limits?: Record<Lang, string[]>; beta?: Beta; demo?: Demo };
+export const products: Product[] = productsData.map((p) => ({ ...p, access: p.private && (p as { access?: boolean }).access !== false, slug: (p as { slug?: string }).slug ?? p.id, beta: (p as { beta?: Beta }).beta, demo: (p as { demo?: Demo }).demo, how: (p as { how?: How }).how, limits: (p as { limits?: Record<Lang, string[]> }).limits }));
 export const productById = (id: string) => products.find((p) => p.id === id)!;
 /** Optional links to a product's public page and to a public post about it (never instances, hostnames or user data). */
 export type UpdateLink = { label: L; url: L };
