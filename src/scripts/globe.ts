@@ -50,10 +50,11 @@ export function mountGlobe(sceneEl: HTMLElement, lowPower = false) {
   const u1 = { uPR: { value: r.getPixelRatio() }, uSun: { value: SUN }, uDot: { value: css("--ink") }, uBase: { value: 0.08 }, uMix: { value: 0 } };
   G.add(new Points(g1, new ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: u1, transparent: true, depthWrite: false })));
 
-  const hues: Record<string, number> = { reveia: 152, takt: 28, lunar: 220, platform: 268 };
+  const hues: Record<string, number> = { reveia: 152, takt: 28, quorum: 184, lunar: 220, platform: 268 };
   const MK = [
     { id: "platform", lat: 0, lon: 0, center: true },
     { id: "takt", lat: 24, lon: -28 },
+    { id: "quorum", lat: 2, lon: -40 },
     { id: "reveia", lat: -26, lon: 22 },
   ].map((m) => {
     const a = (m.lat * Math.PI) / 180, b = (m.lon * Math.PI) / 180;

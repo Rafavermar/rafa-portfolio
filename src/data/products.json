@@ -81,6 +81,48 @@
     }
   },
   {
+    "id": "quorum", "slug": "quorum-radar", "name": "Quorum Radar", "stage": 2, "hue": 184, "private": true,
+    "status": { "en": "In development · testing", "es": "En desarrollo · en pruebas" },
+    "kind": { "en": "Android app · estimate of people nearby", "es": "App Android · estimación de gente cerca" },
+    "desc": {
+      "en": "Estimates how many people are nearby from the Bluetooth signals around you, and records censuses to see how that changes over time. Anonymous by design: no internet permission, and it never stores Bluetooth addresses, names or identifiers. It is an estimate, not an exact count.",
+      "es": "Estima cuánta gente hay cerca a partir de las señales Bluetooth de alrededor y guarda censos para ver cómo cambia con el tiempo. Anónima por diseño: no tiene permiso de internet y nunca guarda direcciones Bluetooth, nombres ni identificadores. Es una estimación, no un recuento exacto."
+    },
+    "flow": { "en": ["Signals", "Radar", "Census", "Adjustment", "Summary"], "es": ["Señales", "Radar", "Censo", "Ajuste", "Resumen"] },
+    "how": {
+      "steps": {
+        "en": [
+          "The app listens to the Bluetooth signals around you and tells phones apart from accessories, other devices and anything it cannot identify.",
+          "Nearby devices appear live next to an estimate of people. “People” shows phones and accessories; “Everything” adds the rest. You choose the range in metres.",
+          "Start a census and the app saves counts every few seconds. If you lock the phone or leave the app, the census pauses and the gap is marked on the chart.",
+          "Optional: if you named the place, you can say how many people there really were, and the app corrects the estimate for that place at that range. You can always go back to the unadjusted figures.",
+          "When you finish, you see the chart with its peak, average and pauses, and you can export the census to CSV."
+        ],
+        "es": [
+          "La app escucha las señales Bluetooth de alrededor y distingue los móviles de los accesorios, de otros aparatos y de lo que no puede identificar.",
+          "Los dispositivos cercanos aparecen en directo junto a una estimación de personas. «Personas» muestra móviles y accesorios; «Todo» añade el resto. Tú eliges el alcance en metros.",
+          "Empiezas un censo y la app guarda recuentos cada pocos segundos. Si bloqueas el móvil o sales de la app, el censo se pausa y el hueco queda marcado en la gráfica.",
+          "Es opcional: si has puesto nombre al sitio, puedes decir cuánta gente había de verdad y la app corrige la estimación de ese sitio con ese alcance. Siempre puedes volver a los datos sin ajustar.",
+          "Al terminar ves la gráfica con el pico, la media y las pausas, y puedes exportar el censo a CSV."
+        ]
+      },
+      "shots": [
+        { "image": { "en": "quorum-radar-everything-en.webp", "es": "quorum-radar-todo-es.webp" }, "caption": { "en": "Live radar, “Everything” mode", "es": "Radar en directo, modo «Todo»" }, "alt": { "en": "Quorum Radar’s live radar with sample data: 19 devices nearby and about 4 people, with phones, accessories, devices and unidentified signals drawn as dots, and the range set to 7 metres", "es": "Radar en directo de Quorum Radar con datos de ejemplo: 19 dispositivos cerca y unas 4 personas, con móviles, accesorios, aparatos y señales sin identificar dibujados como puntos, y el alcance en 7 metros" } },
+        { "image": { "en": "quorum-radar-census-en.webp", "es": "quorum-radar-censo-es.webp" }, "caption": { "en": "Census summary, adjusted", "es": "Resumen de un censo, ajustado" }, "alt": { "en": "Summary of a sample census in Quorum Radar: peak of about 32 people, average of about 22, a chart of people over time with one pause, and the Export CSV button", "es": "Resumen de un censo de ejemplo en Quorum Radar: pico de unas 32 personas, media de unas 22, gráfica de personas en el tiempo con una pausa y el botón Exportar CSV" } }
+      ],
+      "shotsNote": { "en": "App screens with sample data.", "es": "Pantallas de la app con datos de ejemplo." }
+    },
+    "stack": "Kotlin · Jetpack Compose · Coroutines/Flow · Room",
+    "built": {
+      "en": ["Android app in Spanish and English, version 0.3.0, currently being tested on a real phone", "Live radar with “People” and “Everything” modes and a range you set in metres", "Censuses with chart, peak, average and pauses, a summary at the end and CSV export", "Optional adjustment with the real number of people", "Device classifier in plain Kotlin, covered by automated tests"],
+      "es": ["App Android en español e inglés, versión 0.3.0, que ahora estoy probando en un móvil real", "Radar en directo con los modos «Personas» y «Todo» y un alcance que eliges en metros", "Censos con gráfica, pico, media y pausas, resumen al terminar y exportación a CSV", "Ajuste opcional con la gente que hay de verdad", "Clasificador de dispositivos en Kotlin puro, con tests automáticos"]
+    },
+    "limits": {
+      "en": ["It is an estimate, not an exact count, and it is not meant for capacity control. It depends on nearby phones having Bluetooth switched on.", "Distance is approximate, and the direction of the dots on the radar is not real: Bluetooth does not provide it.", "The app has no internet permission, and the edition intended for release does not ask for location.", "It never stores Bluetooth addresses, names or identifiers: only counts with their time and, if you type one, the name of the place. They stay on the phone unless you export the CSV.", "Still in development: it is not on Google Play and there is no download."],
+      "es": ["Es una estimación, no un recuento exacto, y no sirve para controlar aforos. Depende de que los móviles cercanos tengan el Bluetooth encendido.", "La distancia es aproximada y la dirección de los puntos en el radar no es real: el Bluetooth no la da.", "La app no tiene permiso de internet, y la edición prevista para publicar no pide la ubicación.", "Nunca guarda direcciones Bluetooth, nombres ni identificadores: solo recuentos con su hora y, si lo escribes, el nombre del sitio. Se quedan en el móvil, salvo que exportes el CSV.", "Sigue en desarrollo: no está en Google Play ni se puede descargar."]
+    }
+  },
+  {
     "id": "lunar", "slug": "lunar-evidence-atlas", "name": "Lunar Evidence Atlas", "stage": 1, "hue": 220, "private": true,
     "status": { "en": "Phase 1 · local preview", "es": "Fase 1 · vista previa local" },
     "kind": { "en": "3D atlas · open science", "es": "Atlas 3D · ciencia abierta" },
