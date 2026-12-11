@@ -1,4 +1,4 @@
-/* Hero scene: the dotted sphere is the platform; products sit on it with readable labels; Lunar Atlas orbits (not served yet).
+/* Hero scene: the dotted sphere is the platform; products sit on it with readable labels; Lunar Atlas orbits (served apart, at its own address).
    One label per product (server-rendered links, positioned here), back-face labels hidden, simple collision pass with leader lines. */
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Color, Vector3, BufferGeometry, BufferAttribute, ShaderMaterial,

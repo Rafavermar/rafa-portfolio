@@ -8,8 +8,8 @@ import profile from "../data/profile.json";
 import { routes, ui, type Lang } from "../i18n/ui";
 
 type L = Record<Lang, string>;
-/** Public beta pages of a private product (download page and product website only). */
-export type Beta = { title: L; text: L; download: { label: L; url: L }; site: { label: L; url: L } };
+/** Public pages of a private product: the main action (download or open) and, optionally, the product website. */
+export type Beta = { title: L; text: L; download: { label: L; url: L }; site?: { label: L; url: L } };
 /** Demo video served from public/ (paths without base), with captions and a text equivalent. */
 export type Demo = { src: string; poster: string; width: number; height: number; captions: L; title: L; label: L; steps: Record<Lang, string[]>; note: L; post?: UpdateLink };
 /** Whole product flow: one sentence per `flow` step, plus optional real screens (src/assets/products, sample data only; one image, or one per language). */
