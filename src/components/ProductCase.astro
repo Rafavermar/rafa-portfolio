@@ -18,6 +18,7 @@ const ld = [{ "@type": "CreativeWork", name: p.name, description: p.desc[lang], 
   <article class="casepage wrap" style={`--h:${p.hue}`}>
     <a class="back" href={`${withBase(routes.home(lang))}#products`}>← {t.back}</a>
     <ProductVisual product={p} lang={lang} full eager />
+    {p.imageCredit && <p class="vis-credit">{p.imageCredit[lang]}</p>}
     <div class="body">
       <span class="st"><i></i>{p.status[lang]}</span>
       <h1 style={`view-transition-name:t-${p.id}`}>{p.name}</h1>
@@ -86,7 +87,7 @@ const ld = [{ "@type": "CreativeWork", name: p.name, description: p.desc[lang], 
       {p.beta ? (
         <div class="access">
           <div><b>{p.beta.title[lang]}</b><p>{p.beta.text[lang]}</p></div>
-          <div class="ctas" style="margin:0"><a class="btn pri" href={p.beta.download.url[lang]} rel="noopener">{p.beta.download.label[lang]} ↗</a><a class="btn" href={p.beta.site.url[lang]} rel="noopener">{p.beta.site.label[lang]} ↗</a></div>
+          <div class="ctas" style="margin:0"><a class="btn pri" href={p.beta.download.url[lang]} rel="noopener">{p.beta.download.label[lang]} ↗</a>{p.beta.site && <a class="btn" href={p.beta.site.url[lang]} rel="noopener">{p.beta.site.label[lang]} ↗</a>}</div>
         </div>
       ) : p.access && (
         <div class="access">

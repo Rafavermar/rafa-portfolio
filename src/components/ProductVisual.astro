@@ -1,14 +1,19 @@
 ---
 import { Picture } from "astro:assets";
-import lunarFull from "../assets/products/lunar-atlas.jpg";
-import lunarMoon from "../assets/products/lunar-moon.jpg";
+import lunarFullEs from "../assets/products/lunar-atlas-es.jpg";
+import lunarFullEn from "../assets/products/lunar-atlas-en.jpg";
+import lunarGlobe from "../assets/products/lunar-globe.jpg";
 import { svgReveia, svgTakt, svgQuorum } from "../lib/illustrations";
 import type { Product } from "../lib/content";
 import type { Lang } from "../i18n/ui";
 
 interface Props { product: Product; lang: Lang; full?: boolean; eager?: boolean }
 const { product: p, lang, full = false, eager = false } = Astro.props;
-const lunarAlt = lang === "es" ? "Lunar Resource Evidence Atlas: la Luna con evidencias revisadas sobre sus recursos" : "Lunar Resource Evidence Atlas: the Moon with reviewed resource evidence";
+/* Real screenshots of the public atlas (lrea.rafavm.dev): the wide one keeps the atlas interface in each language; the card crop has no text. */
+const lunarFull = lang === "es" ? lunarFullEs : lunarFullEn;
+const lunarAlt = lang === "es"
+  ? (full ? "Captura del atlas en español: el globo lunar en vista del polo sur, con los puntos de los registros publicados sobre el mosaico LRO WAC y la barra de búsqueda arriba" : "El globo lunar del atlas en vista del polo sur, con los puntos de los registros publicados")
+  : (full ? "Screenshot of the atlas in English: the Moon globe in south-pole view, with points for the published records over the LRO WAC mosaic and the search bar above" : "The atlas Moon globe in south-pole view, with points for the published records");
 ---
 <div class:list={["vis", { img: p.id === "lunar" && full, moonvis: p.id === "lunar" && !full }]} style={`--h:${p.hue};view-transition-name:v-${p.id}`}>
   {p.id === "reveia" && <Fragment set:html={svgReveia(lang)} />}
@@ -18,7 +23,7 @@ const lunarAlt = lang === "es" ? "Lunar Resource Evidence Atlas: la Luna con evi
     <Picture src={lunarFull} formats={["avif", "webp"]} widths={[640, 960, 1280, 1690]} sizes="(max-width: 960px) 100vw, 900px" alt={lunarAlt} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} class="lunar-full" />
   )}
   {p.id === "lunar" && !full && (
-    <Picture src={lunarMoon} formats={["avif", "webp"]} widths={[200, 300, 420]} sizes="190px" alt={lunarAlt} loading="lazy" class="lunar-moon" />
+    <Picture src={lunarGlobe} formats={["avif", "webp"]} widths={[200, 300, 420]} sizes="190px" alt={lunarAlt} loading="lazy" class="lunar-moon" />
   )}
   {p.id === "platform" && (
     <div class="pipe" aria-hidden="true">{p.flow[lang].map((s, i) => <><span class={i === 1 ? "d" : ""}>{s}</span>{i < 2 && <em>→</em>}</>)}</div>

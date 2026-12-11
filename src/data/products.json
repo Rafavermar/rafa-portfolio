@@ -123,18 +123,27 @@
     }
   },
   {
-    "id": "lunar", "slug": "lunar-evidence-atlas", "name": "Lunar Evidence Atlas", "stage": 1, "hue": 220, "private": true,
-    "status": { "en": "Phase 1 · local preview", "es": "Fase 1 · vista previa local" },
-    "kind": { "en": "3D atlas · open science", "es": "Atlas 3D · ciencia abierta" },
+    "id": "lunar", "slug": "lunar-evidence-atlas", "name": "Lunar Evidence Atlas", "stage": 4, "hue": 220, "private": true, "access": false,
+    "status": { "en": "Public · free access", "es": "Público · acceso libre" },
+    "kind": { "en": "3D atlas · lunar resources", "es": "Atlas 3D · recursos lunares" },
     "desc": {
-      "en": "An interactive 3D Moon atlas of traceable evidence on lunar resources. LCROSS, SOFIA and Chang’E-6 records keep their method, uncertainty and citations — compared honestly, never averaged.",
-      "es": "Atlas 3D interactivo de la Luna con evidencia trazable sobre sus recursos. Los registros de LCROSS, SOFIA y Chang’E-6 conservan método, incertidumbre y citas: se comparan con honestidad, nunca se promedian."
+      "en": "A 3D Moon atlas that brings together, in one view, results published by missions from different countries, with source, uncertainty and limits. 24 records on water and volatiles, ilmenite, sulphur and thorium. Free access, no sign-up.",
+      "es": "Atlas 3D de la Luna que reúne en una sola vista resultados publicados por misiones de distintos países, con fuente, incertidumbre y límites. 24 registros sobre agua y volátiles, ilmenita, azufre y torio. De acceso libre y sin registro."
     },
-    "flow": { "en": ["Reviewed evidence", "Bronze·Silver·Gold", "3D atlas"], "es": ["Evidencia revisada", "Bronze·Silver·Gold", "Atlas 3D"] },
-    "stack": "CesiumJS · FastAPI · DuckDB/Parquet",
+    "flow": { "en": ["Reviewed evidence", "Bronze·Silver·Gold", "Public 3D atlas"], "es": ["Evidencia revisada", "Bronze·Silver·Gold", "Atlas 3D público"] },
+    "stack": "CesiumJS · Parquet/DuckDB · static site",
+    "imageCredit": { "en": "Image: atlas screenshot; LRO WAC mosaic, NASA/LROC", "es": "Imagen: captura del atlas; mosaico LRO WAC, NASA/LROC" },
     "built": {
-      "en": ["Reviewed LCROSS, SOFIA/FORCAST and Chang’E-6 records with method, uncertainty and citations", "Local Bronze/Silver/Gold Parquet + DuckDB behind a FastAPI evidence service", "Bilingual side-by-side comparison that never averages different measurements", "Shareable evidence links, keyboard selection and automated tests"],
-      "es": ["Registros revisados de LCROSS, SOFIA/FORCAST y Chang’E-6 con método, incertidumbre y citas", "Parquet Bronze/Silver/Gold y DuckDB en local, detrás de un servicio de evidencias en FastAPI", "Comparación bilingüe en paralelo que nunca promedia medidas distintas", "Enlaces para compartir cada evidencia, selección con teclado y tests automáticos"]
+      "en": ["Free access at lrea.rafavm.dev, no sign-up, in English and Spanish", "24 published records from missions of 5 countries (USA, China, India, USSR and Japan), each with location, uncertainty and source", "Resources: water and volatiles (water ice, molecular water, hydroxyl, hydrogen indicator), ilmenite, sulphur and thorium", "3D globe in CesiumJS on the LRO WAC mosaic from NASA Moon Trek", "Comparison of findings that never averages different measurements, and shareable links to each record", "Data prepared in Bronze/Silver/Gold Parquet layers with DuckDB; the public version is a static copy"],
+      "es": ["De acceso libre en lrea.rafavm.dev, sin registro, en español e inglés", "24 registros publicados por misiones de 5 países (EE. UU., China, India, URSS y Japón), cada uno con lugar, incertidumbre y fuente", "Recursos: agua y volátiles (hielo de agua, agua molecular, hidroxilo, indicador de hidrógeno), ilmenita, azufre y torio", "Globo 3D en CesiumJS sobre el mosaico LRO WAC de NASA Moon Trek", "Comparación de hallazgos que nunca promedia medidas distintas y enlaces para compartir cada registro", "Datos preparados en capas Parquet Bronze/Silver/Gold con DuckDB; la versión pública es una copia estática"]
+    },
+    "beta": {
+      "title": { "en": "Open the atlas", "es": "Abrir el atlas" },
+      "text": {
+        "en": "Free access at lrea.rafavm.dev, no sign-up, in English and Spanish. An independent project.",
+        "es": "De acceso libre en lrea.rafavm.dev, sin registro, en español e inglés. Es un proyecto independiente."
+      },
+      "download": { "label": { "en": "Open the atlas", "es": "Abrir el atlas" }, "url": { "en": "https://lrea.rafavm.dev", "es": "https://lrea.rafavm.dev" } }
     }
   },
   {
