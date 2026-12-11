@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rafael Vera Marañón — CV</title>
+<meta name="robots" content="noindex">
+<style>
+  /* Printable CV draft. No phone, no email, no postal address by owner decision. ?lang=es selects Spanish. */
+  :root { --ink: #15171c; --ink-2: #4a4f58; --ink-3: #80858f; --line: #dcd8cf; --accent: #2f4bff; }
+  @page { size: A4; margin: 14mm 15mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9e6df; color: var(--ink); font: 10pt/1.45 "Inter", "Helvetica Neue", Arial, sans-serif; }
+  .sheet { width: 210mm; min-height: 297mm; margin: 24px auto; background: #fff; padding: 14mm 15mm; box-shadow: 0 10px 40px rgba(0,0,0,.12); }
+  @media print { body { background: #fff; } .sheet { margin: 0; padding: 0; width: auto; min-height: 0; box-shadow: none; } .noprint { display: none !important; } }
+  article[lang] { display: none; }
+  html[data-lang="en"] article[lang="en"], html[data-lang="es"] article[lang="es"] { display: block; }
+  header { display: flex; justify-content: space-between; align-items: end; gap: 16px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+  h1 { font-size: 22pt; line-height: 1.05; margin: 0; letter-spacing: -.01em; }
+  .title { font-size: 11.5pt; color: var(--accent); font-weight: 600; margin-top: 4px; }
+  .contact { text-align: right; font-size: 8.8pt; color: var(--ink-2); line-height: 1.5; }
+  .contact a { color: inherit; text-decoration: none; }
+  h2 { font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 14px 0 6px; padding-bottom: 3px; border-bottom: 1px solid var(--line); }
+  p { margin: 0 0 6px; }
+  .summary { font-size: 10pt; color: var(--ink-2); margin-top: 10px; }
+  .job { margin-bottom: 8px; break-inside: avoid; }
+  .job .row { display: flex; justify-content: space-between; gap: 12px; }
+  .job b { font-weight: 600; }
+  .job .when { color: var(--ink-3); font-size: 8.8pt; white-space: nowrap; }
+  .job ul { margin: 2px 0 0; padding-left: 14px; color: var(--ink-2); }
+  .job li { margin: 1px 0; }
+  .stack { font-size: 8.6pt; color: var(--ink-3); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+  .list { margin: 0; padding-left: 14px; color: var(--ink-2); }
+  .list li { margin: 2px 0; }
+  .list a { color: var(--ink); }
+  .bar { display: flex; justify-content: center; gap: 8px; padding: 12px; }
+  .bar a { font: 600 13px system-ui; padding: 6px 12px; border-radius: 999px; background: #fff; color: #000; text-decoration: none; border: 1px solid #ccc; }
+</style>
+<script>
+  (function () {
+    var l = new URLSearchParams(location.search).get("lang");
+    document.documentElement.dataset.lang = l === "es" ? "es" : "en";
+    document.documentElement.lang = document.documentElement.dataset.lang;
+  })();
+</script>
+</head>
+<body>
+<div class="bar noprint"><a href="?lang=en">EN</a><a href="?lang=es">ES</a><a href="javascript:print()">Print / PDF</a></div>
+<div class="sheet">
+
+<article lang="en">
+  <header>
+    <div>
+      <h1>Rafael Vera Marañón</h1>
+      <div class="title">Senior Data &amp; AI Platform Engineer</div>
+    </div>
+    <div class="contact">
+      Málaga, Spain · Remote / hybrid<br>
+      <a href="https://rafael-vera-maranon.com">rafael-vera-maranon.com</a><br>
+      <a href="https://www.linkedin.com/in/rafael-vera-mara%C3%B1%C3%B3n/">LinkedIn</a> · <a href="https://github.com/Rafavermar">GitHub</a> · <a href="https://medium.com/@jr.vera.ma">Medium</a>
+    </div>
+  </header>
+  <p class="summary">Data engineer and platform architect on Azure, Databricks and Microsoft Fabric. I stabilise and evolve production data platforms — lakehouse layers, CI/CD promotion, governance and security — and integrate AI where data access and evidence matter. Biologist by training; Spanish (native), German C1, English C1.</p>
+
+  <h2>Experience</h2>
+  <div class="job"><div class="row"><span><b>Senior Data &amp; Platform Engineer</b> · ASafe, Málaga (hybrid)</span><span class="when">09/2026 – present</span></div>
+    <ul><li>Stabilised Databricks in production; controlled CI/CD promotions between ADF and Databricks.</li><li>Migration to Lakeflow Jobs, AWS target design, NetSuite ingestion and platform security.</li></ul>
+    <div class="stack">Azure Databricks · Lakeflow · ADF · Unity Catalog · Delta · GitHub Actions · AWS · Fabric</div></div>
+  <div class="job"><div class="row"><span><b>Data Engineer &amp; Data Platform Architect</b> · Capgemini (remote)</span><span class="when">01/2026 – 09/2026</span></div>
+    <ul><li>Synapse, ADF and SAP BW ingestion with a focus on production reliability; Fabric and Databricks accelerators.</li></ul></div>
+  <div class="job"><div class="row"><span><b>Data Engineer</b> · Aszendit Tech / SARIA Group, Germany (remote)</span><span class="when">09/2025 – 01/2026</span></div>
+    <ul><li>Delta / Unity Catalog ETL; Dataverse and SFTP ingestion with Synapse Link and Auto Loader; Spark jobs from ~20 to ~3 minutes.</li></ul></div>
+  <div class="job"><div class="row"><span><b>Data Architect &amp; Engineer (Lead)</b> · Minsait / Indra (remote)</span><span class="when">08/2024 – 09/2025</span></div>
+    <ul><li>Cloud integration, SQL migration, ESG KPI pipelines and Denodo virtualisation; pipelines up to 1,000 M rows.</li></ul></div>
+  <div class="job"><div class="row"><span><b>Software Security Development Analyst</b> · Santander Digital Services</span><span class="when">09/2023 – 03/2024</span></div>
+    <ul><li>OAuth 2.0, Entra ID, OIDC/SAML and SailPoint; support on Spark Streaming, Kafka and Databricks.</li></ul></div>
+  <div class="job"><div class="row"><span><b>Earlier</b> · Java/Spring backend (Bosonit, Babel, 2023); business analytics and process roles in Germany and Spain, incl. AI vision and SPC supervision at Grupo Bimbo.</span></div></div>
+
+  <div class="cols">
+    <div>
+      <h2>Certifications</h2>
+      <ul class="list">
+        <li>Databricks Certified Data Engineer Professional</li>
+        <li>Databricks Certified Data Engineer Associate</li>
+        <li>Microsoft Certified: Fabric Data Engineer Associate (DP-700)</li>
+        <li>MongoDB SI Architect – Advanced</li>
+      </ul>
+      <h2>Education</h2>
+      <ul class="list">
+        <li>MSc Data Engineering — EOI (2024–25)</li>
+        <li>MSc Big Data &amp; Business Analytics — EOI (2022–23)</li>
+        <li>MSc Agri-food Industry &amp; Technology — Univ. of Seville</li>
+        <li>BSc Biology — Univ. of Seville (thesis at CSIC)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Products &amp; open source</h2>
+      <ul class="list">
+        <li><b>Takt</b> — family shopping assistant (private beta)</li>
+        <li><b>Reveia</b> — visual medication-plan companion (beta 1.0.4: direct download and Google Play internal testing)</li>
+        <li><b>Quorum Radar</b> — Android app estimating people nearby from Bluetooth, with censuses; no internet permission, no addresses or device names stored · Kotlin, Jetpack Compose, Room (in development)</li>
+        <li><b>Lunar Atlas</b> — 3D atlas of traceable lunar evidence (preview)</li>
+        <li><b>Mini-PC Platform</b> — self-hosted platform with immutable delivery and supervised AI agents</li>
+        <li><b>Modern Migration Accelerator</b> — Databricks RAG + Neo4j</li>
+        <li><b>Marinas Data Product &amp; MCP Server</b> — <a href="https://github.com/Rafavermar/marinas-mcp">GitHub</a></li>
+      </ul>
+      <h2>Core stack</h2>
+      <p class="stack">Azure · Databricks · Microsoft Fabric · PySpark · Scala · Delta Lake · Unity Catalog · ADF · Synapse · Power BI · MongoDB · Terraform · GitHub Actions · RAG · MCP</p>
+    </div>
+  </div>
+</article>
+
+<article lang="es">
+  <header>
+    <div>
+      <h1>Rafael Vera Marañón</h1>
+      <div class="title">Senior Data &amp; AI Platform Engineer</div>
+    </div>
+    <div class="contact">
+      Málaga · remoto / híbrido<br>
+      <a href="https://rafael-vera-maranon.com">rafael-vera-maranon.com</a><br>
+      <a href="https://www.linkedin.com/in/rafael-vera-mara%C3%B1%C3%B3n/">LinkedIn</a> · <a href="https://github.com/Rafavermar">GitHub</a> · <a href="https://medium.com/@jr.vera.ma">Medium</a>
+    </div>
+  </header>
+  <p class="summary">Ingeniero de datos y arquitecto de plataformas en Azure, Databricks y Microsoft Fabric. Estabilizo y hago evolucionar plataformas de datos en producción —capas lakehouse, promoción CI/CD, gobierno y seguridad— e integro IA donde importan el acceso a datos y la evidencia. Biólogo de formación; español nativo, alemán C1, inglés C1.</p>
+
+  <h2>Experiencia</h2>
+  <div class="job"><div class="row"><span><b>Senior Data &amp; Platform Engineer</b> · ASafe, Málaga (híbrido)</span><span class="when">09/2026 – actualidad</span></div>
+    <ul><li>Estabilización de Databricks en producción; promociones CI/CD controladas entre ADF y Databricks.</li><li>Migración a Lakeflow Jobs, diseño del destino en AWS, ingesta de NetSuite y seguridad de plataforma.</li></ul>
+    <div class="stack">Azure Databricks · Lakeflow · ADF · Unity Catalog · Delta · GitHub Actions · AWS · Fabric</div></div>
+  <div class="job"><div class="row"><span><b>Data Engineer &amp; Data Platform Architect</b> · Capgemini (remoto)</span><span class="when">01/2026 – 09/2026</span></div>
+    <ul><li>Synapse, ADF e ingesta de SAP BW con foco en fiabilidad en producción; aceleradores de Fabric y Databricks.</li></ul></div>
+  <div class="job"><div class="row"><span><b>Data Engineer</b> · Aszendit Tech / SARIA Group, Alemania (remoto)</span><span class="when">09/2025 – 01/2026</span></div>
+    <ul><li>ETL con Delta / Unity Catalog; ingesta de Dataverse y SFTP con Synapse Link y Auto Loader; jobs de Spark de ~20 a ~3 minutos.</li></ul></div>
+  <div class="job"><div class="row"><span><b>Data Architect &amp; Engineer (Lead)</b> · Minsait / Indra (remoto)</span><span class="when">08/2024 – 09/2025</span></div>
+    <ul><li>Integración cloud, migración SQL, pipelines de KPI ESG y virtualización con Denodo; pipelines de hasta 1.000 M de filas.</li></ul></div>
+  <div class="job"><div class="row"><span><b>Software Security Development Analyst</b> · Santander Digital Services</span><span class="when">09/2023 – 03/2024</span></div>
+    <ul><li>OAuth 2.0, Entra ID, OIDC/SAML y SailPoint; apoyo en Spark Streaming, Kafka y Databricks.</li></ul></div>
+  <div class="job"><div class="row"><span><b>Anterior</b> · Backend Java/Spring (Bosonit, Babel, 2023); analítica de negocio y procesos en Alemania y España, incluida la supervisión de visión IA y SPC en Grupo Bimbo.</span></div></div>
+
+  <div class="cols">
+    <div>
+      <h2>Certificaciones</h2>
+      <ul class="list">
+        <li>Databricks Certified Data Engineer Professional</li>
+        <li>Databricks Certified Data Engineer Associate</li>
+        <li>Microsoft Certified: Fabric Data Engineer Associate (DP-700)</li>
+        <li>MongoDB SI Architect – Advanced</li>
+      </ul>
+      <h2>Formación</h2>
+      <ul class="list">
+        <li>Máster en Data Engineering — EOI (2024–25)</li>
+        <li>Máster en Big Data &amp; Business Analytics — EOI (2022–23)</li>
+        <li>Máster en Industria y Tecnología Agroalimentaria — Univ. de Sevilla</li>
+        <li>Grado en Biología — Univ. de Sevilla (TFG en el CSIC)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Productos y código abierto</h2>
+      <ul class="list">
+        <li><b>Takt</b> — asistente de compra familiar (beta privada)</li>
+        <li><b>Reveia</b> — acompañante visual de medicación (beta 1.0.4: descarga directa y prueba interna de Play)</li>
+        <li><b>Quorum Radar</b> — app Android que estima la gente cercana por Bluetooth, con censos; sin permiso de internet; no guarda direcciones ni nombres de dispositivos · Kotlin, Jetpack Compose, Room (en desarrollo)</li>
+        <li><b>Lunar Atlas</b> — atlas 3D de evidencia lunar trazable (vista previa)</li>
+        <li><b>Mini-PC Platform</b> — plataforma propia con entrega inmutable y agentes de IA supervisados</li>
+        <li><b>Modern Migration Accelerator</b> — Databricks RAG + Neo4j</li>
+        <li><b>Marinas Data Product &amp; MCP Server</b> — <a href="https://github.com/Rafavermar/marinas-mcp">GitHub</a></li>
+      </ul>
+      <h2>Stack principal</h2>
+      <p class="stack">Azure · Databricks · Microsoft Fabric · PySpark · Scala · Delta Lake · Unity Catalog · ADF · Synapse · Power BI · MongoDB · Terraform · GitHub Actions · RAG · MCP</p>
+    </div>
+  </div>
+</article>
+
+</div>
+</body>
+</html>
