@@ -4,7 +4,7 @@ import Layout from "../layouts/Layout.astro";
 import ProductVisual from "./ProductVisual.astro";
 import Stage from "./Stage.astro";
 import { ui, routes, other, locales, type Lang } from "../i18n/ui";
-import { products, productImage, updates, profile, type Product } from "../lib/content";
+import { products, productImage, productStack, updates, profile, type Product } from "../lib/content";
 import { withBase } from "../lib/paths";
 
 interface Props { lang: Lang; product: Product }
@@ -26,7 +26,7 @@ const ld = [{ "@type": "CreativeWork", name: p.name, description: p.desc[lang], 
       <div class="facts">
         <div><small>{t.what}</small>{p.kind[lang]}</div>
         <div><small>{t.status}</small>{t.stages[p.stage]}<Stage stage={p.stage} lang={lang} /></div>
-        <div><small>{t.stack}</small>{p.stack}</div>
+        <div><small>{t.stack}</small>{productStack(p, lang)}</div>
       </div>
       {p.how && (
         <>
