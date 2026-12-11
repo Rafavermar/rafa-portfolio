@@ -190,11 +190,12 @@ export function mountGlobe(sceneEl: HTMLElement, lowPower = false) {
     return { x: ((v3.x + 1) / 2) * W, y: ((1 - v3.y) / 2) * H, z };
   };
   /* layout is read only on resize/font load, never inside the frame loop */
-  let W = 1, H = 1, X = 0; /* X: distance from the scene to the left edge of the screen */
+  let W = 1, H = 1, X = 0, VW = 1; /* X: distance from the scene to the left edge of the screen; VW: viewport width without scrollbar */
   function resize() {
     const w = sceneEl.clientWidth, h = sceneEl.clientHeight;
     W = cv.clientWidth || w; H = cv.clientHeight || h;
     X = sceneEl.getBoundingClientRect().left;
+    VW = document.documentElement.clientWidth;
     r.setSize(w, h, false);
     cam.aspect = w / h;
     cam.updateProjectionMatrix();
@@ -212,7 +213,9 @@ export function mountGlobe(sceneEl: HTMLElement, lowPower = false) {
       else o.vis = s.z > 0.25 ? 1 : 0; /* only the visible face */
       o.left = s.x > W * 0.6 || (!!o.moon && s.x > W * 0.3);
       if (X + s.x - 14 - o.w < 8) o.left = false; /* no room on the left: keep the whole label on screen */
+      else if (!o.left && X + s.x + 14 + o.w > VW - 8) o.left = true; /* same on the right (narrow desktop widths) */
       o.bx = o.left ? s.x - 14 - o.w : s.x + 14;
+      o.bx = Math.min(o.bx, VW - 8 - X - o.w); /* last resort: never past the right edge of the screen */
       o.by = s.y - o.h / 2;
       o.anchor = [s.x, s.y];
     }

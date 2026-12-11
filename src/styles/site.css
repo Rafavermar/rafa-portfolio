@@ -222,6 +222,9 @@ dialog::backdrop{background:rgba(10,10,14,.4);backdrop-filter:blur(3px)}
 ::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.7,.1,1)}
 /* ---------- responsive ---------- */
 @media (max-width:1080px){nav.sections{display:none}.subnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 16px 10px}.subnav a{flex:none;text-decoration:none;font-size:13.5px;color:var(--ink2);padding:6px 11px;border-radius:99px;border:1px solid var(--line)}.subnav a[aria-current="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}:root{--nav:104px}header.top .wrap{height:58px}.brand{margin-right:auto}}
+/* narrow desktop: the figure's default 40px left margin pushed the scene past the viewport; the header was too wide for the section links */
+@media (min-width:861px) and (max-width:1279px){.scene{margin-left:20px}}
+@media (min-width:1081px) and (max-width:1159px){header.top .wrap{gap:12px}nav.sections{gap:2px}nav.sections a{padding:8px 7px}nav.sections a[aria-current="true"]::after{left:7px;right:7px}.tools .search{min-width:0;white-space:nowrap}}
 @media (max-width:1080px) and (min-width:861px){.job{grid-template-columns:130px minmax(0,1fr)}.job p{grid-column:2}}
 @media (max-width:1080px) and (min-width:861px){.agrid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){
