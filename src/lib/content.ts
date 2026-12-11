@@ -15,8 +15,10 @@ export type Demo = { src: string; poster: string; width: number; height: number;
 /** Whole product flow: one sentence per `flow` step, plus optional real screens (src/assets/products, sample data only; one image, or one per language). */
 export type How = { steps: Record<Lang, string[]>; note?: L; shots: { image: string | L; caption: L; alt: L }[]; shotsNote: L };
 type RawProduct = (typeof productsData)[number];
-export type Product = Omit<RawProduct, "beta" | "demo" | "how" | "limits" | "access" | "imageCredit"> & { slug: string; /** Short credit under the product image (product page only). */ imageCredit?: L; /** Offer "Request access" (private products only). */ access: boolean; how?: How; limits?: Record<Lang, string[]>; beta?: Beta; demo?: Demo };
+export type Product = Omit<RawProduct, "beta" | "demo" | "how" | "limits" | "access" | "imageCredit" | "stack"> & { slug: string; /** Plain text, or per language when it has words that change. */ stack: string | L; /** Short credit under the product image (product page only). */ imageCredit?: L; /** Offer "Request access" (private products only). */ access: boolean; how?: How; limits?: Record<Lang, string[]>; beta?: Beta; demo?: Demo };
 export const products: Product[] = productsData.map((p) => ({ ...p, access: p.private && (p as { access?: boolean }).access !== false, slug: (p as { slug?: string }).slug ?? p.id, beta: (p as { beta?: Beta }).beta, demo: (p as { demo?: Demo }).demo, how: (p as { how?: How }).how, limits: (p as { limits?: Record<Lang, string[]> }).limits, imageCredit: (p as { imageCredit?: L }).imageCredit }));
+/** Stack line in the page language. */
+export const productStack = (p: Product, lang: Lang) => (typeof p.stack === "string" ? p.stack : p.stack[lang]);
 export const productById = (id: string) => products.find((p) => p.id === id)!;
 /** Optional links to a product's public page and to a public post about it (never instances, hostnames or user data). */
 export type UpdateLink = { label: L; url: L };
@@ -67,7 +69,7 @@ export async function searchIndex(lang: Lang, base: (p: string) => string): Prom
   const t = ui[lang];
   const home = base(routes.home(lang));
   const items: SearchItem[] = [];
-  for (const p of products) items.push({ g: t.groups.products, t: p.name, s: p.status[lang], k: `${p.stack} ${p.desc[lang]} ${p.kind[lang]}`, u: base(routes.product(lang, p.slug)) });
+  for (const p of products) items.push({ g: t.groups.products, t: p.name, s: p.status[lang], k: `${productStack(p, lang)} ${p.desc[lang]} ${p.kind[lang]}`, u: base(routes.product(lang, p.slug)) });
   for (const j of experience.jobs) items.push({ g: t.groups.experience, t: j.org, s: j.role, k: `${j.stack} ${j[lang]}`, u: `${home}#experience` });
   items.push({ g: t.groups.experience, t: t.earlier, s: experience.earlier.orgs, k: experience.earlier[lang], u: `${home}#experience` });
   for (const p of await getProjects()) {
