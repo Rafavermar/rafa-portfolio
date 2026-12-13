@@ -2,6 +2,7 @@ import type { APIRoute } from "astro";
 import { products, getProjects } from "../lib/content";
 import { routes, locales, other } from "../i18n/ui";
 import { withBase } from "../lib/paths";
+import { privacyPaths } from "../data/quorum-radar-privacy";
 
 export const GET: APIRoute = async ({ site }) => {
   const abs = (p: string) => new URL(withBase(p), site).href;
@@ -12,6 +13,7 @@ export const GET: APIRoute = async ({ site }) => {
     pairs.push([routes.archive(l), routes.archive(other(l))]);
     for (const p of products) pairs.push([routes.product(l, p.slug), routes.product(other(l), p.slug)]);
     for (const p of projects) pairs.push([routes.project(l, p.id), routes.project(other(l), p.id)]);
+    pairs.push([privacyPaths[l], privacyPaths[other(l)]]);
   }
   const body = pairs
     .map(([u, alt]) => {
