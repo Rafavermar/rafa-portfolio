@@ -22,9 +22,11 @@ const forbidden = [
   // Extra private domains are not written in this public repo: pass them as FORBIDDEN_PATTERNS="re1,re2".
   ...(process.env.FORBIDDEN_PATTERNS ?? "").split(",").filter(Boolean).map((p) => [new RegExp(p, "gi"), "forbidden pattern"]),
 ];
+// Public contact addresses the owner chose to publish (product privacy policies). Nothing else is allowed.
+const allowedEmails = new Set(["quorum@rafavm.dev"]);
 for (const f of textFiles) {
   const s = readFileSync(f, "utf8");
-  for (const [re, what] of forbidden) for (const m of s.matchAll(re)) errors.push(`${relative(dist, f)}: ${what}: ${m[0]}`);
+  for (const [re, what] of forbidden) for (const m of s.matchAll(re)) if (!(what === "e-mail address" && allowedEmails.has(m[0]))) errors.push(`${relative(dist, f)}: ${what}: ${m[0]}`);
 }
 
 // 2. internal links and anchors

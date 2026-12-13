@@ -267,3 +267,5 @@ footer a{color:inherit}
 .cert{grid-template-columns:48px 1fr;column-gap:14px}.cert .badge{grid-row:1/span 3;width:48px;height:48px;object-fit:contain;border-radius:10px;background:#fff;padding:3px}.cert>small,.cert>b,.cert>span{grid-column:2}
 @media (max-width:860px){.pipe{gap:5px;font-size:10.5px}.pipe span{padding:9px 9px}}
 a.chip{text-decoration:none}
+/* legal pages */
+.legal .prose{font-size:16.5px;line-height:1.6}.legal h2{font:600 22px Saira;color:var(--ink);margin:30px 0 8px}.legal ul{padding-left:20px}.legal li{margin:8px 0}.legal b{color:var(--ink)}
