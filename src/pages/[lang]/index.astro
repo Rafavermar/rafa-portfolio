@@ -6,6 +6,7 @@ import Stage from "../../components/Stage.astro";
 import { ui, routes, other, locales, type Lang } from "../../i18n/ui";
 import { products, productById, updates, experience, education, profile, getProjects, getArticles, getCertifications, certImage, projectDescription, year } from "../../lib/content";
 import { withBase } from "../../lib/paths";
+import { globePoster } from "../../lib/globe-poster";
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
@@ -24,6 +25,7 @@ const work = [
   ...articles.map((a) => ({ kind: "article", title: a.data.title, sub: a.data.summary, meta: `${year(a.data.date)} · ${a.data.lang.toUpperCase()}`, href: a.data.externalUrl ?? "#", ext: true })),
 ];
 const kindColor = { oss: "hsl(240 70% 60%)", lab: "hsl(28 85% 55%)", article: "hsl(152 55% 45%)" } as Record<string, string>;
+const poster = globePoster();
 const counts = { all: work.length, oss: oss.length, lab: labs.length, article: articles.length };
 ---
 <Layout lang={lang} title={`${profile.name} · ${profile.role}`} description={profile.description[lang]} path={routes.home(lang)} alt={routes.home(other(lang))}>
@@ -37,11 +39,11 @@ const counts = { all: work.length, oss: oss.length, lab: labs.length, article: a
         <div class="ctas"><a class="btn pri" href="#products">{t.cta1}</a><button class="btn" type="button" data-pal>{t.search}<kbd>⌘K</kbd></button></div>
       </div>
       <figure class="scene" id="scene" data-caption-static={t.scapStatic}>
-        <div class="poster" aria-hidden="true"></div>
+        <Fragment set:html={poster.svg} />
         <canvas id="gl" aria-hidden="true"></canvas>
         <div id="labels">
-          {products.map((p, i) => (
-            <a class={`lbl fb${p.id === "platform" ? " center" : ""}`} data-id={p.id} href={withBase(routes.product(lang, p.slug))} style={`--i:${i}`}>
+          {products.map((p) => (
+            <a class={`lbl fb${p.id === "platform" ? " center" : poster.labels[p.id]?.left ? " l" : ""}`} data-id={p.id} href={withBase(routes.product(lang, p.slug))} style={poster.labels[p.id] ? `--x:${poster.labels[p.id].x}%;--y:${poster.labels[p.id].y}%` : undefined}>
               <span class="tag"><b>{p.name}</b><small>{p.status[lang]}</small></span>
             </a>
           ))}
