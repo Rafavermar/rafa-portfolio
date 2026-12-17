@@ -4,6 +4,7 @@ import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Color, Vector3, BufferGeometry, BufferAttribute, ShaderMaterial,
   Points, Line, LineBasicMaterial, LineDashedMaterial, Mesh, SphereGeometry, MeshBasicMaterial,
 } from "three";
+import { CAM_Z, FOV, YAW0, PITCH0, SUN as SUN0, DOT_SIZE, MARK_SIZE, ORBIT_ROT, ORBIT_R, MOON_R, MOON0, HUES as hues, MARKERS, dotCount, dot } from "./globe-geo";
 
 const VS = `attribute float aSize;attribute vec3 aColor;uniform float uPR;uniform vec3 uSun;varying float vL;varying float vF;varying vec3 vC;
 void main(){vec3 n=normalize((modelMatrix*vec4(position,1.)).xyz);vL=dot(n,uSun);vF=n.z;vC=aColor;vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=aSize*uPR*(3.2/-mv.z);}`;
@@ -30,38 +31,26 @@ export function mountGlobe(sceneEl: HTMLElement, lowPower = false) {
   const r = new WebGLRenderer({ canvas: cv, antialias: !mobile, alpha: true, preserveDrawingBuffer: STILL, powerPreference: "low-power" });
   r.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
   const scene = new Scene();
-  const cam = new PerspectiveCamera(30, 1, 0.1, 50);
-  cam.position.set(0, 0, 5.3);
+  const cam = new PerspectiveCamera(FOV, 1, 0.1, 50);
+  cam.position.set(0, 0, CAM_Z);
   const G = new Group();
   scene.add(G);
   const css = (n: string) => new Color(getComputedStyle(document.documentElement).getPropertyValue(n).trim());
-  const SUN = new Vector3(-0.6, 0.5, 0.65).normalize();
+  const SUN = new Vector3(...SUN0);
 
-  const N = mobile ? 900 : 1800;
+  const N = dotCount(mobile);
   const pos = new Float32Array(N * 3);
-  for (let i = 0; i < N; i++) {
-    const y = 1 - (2 * (i + 0.5)) / N, rr = Math.sqrt(1 - y * y), th = i * 2.39996323;
-    pos.set([Math.cos(th) * rr, y, Math.sin(th) * rr], i * 3);
-  }
+  for (let i = 0; i < N; i++) pos.set(dot(i, N), i * 3);
   const g1 = new BufferGeometry();
   g1.setAttribute("position", new BufferAttribute(pos, 3));
-  g1.setAttribute("aSize", new BufferAttribute(new Float32Array(N).fill(5.2), 1));
+  g1.setAttribute("aSize", new BufferAttribute(new Float32Array(N).fill(DOT_SIZE), 1));
   g1.setAttribute("aColor", new BufferAttribute(new Float32Array(N * 3), 3));
   const u1 = { uPR: { value: r.getPixelRatio() }, uSun: { value: SUN }, uDot: { value: css("--ink") }, uBase: { value: 0.08 }, uMix: { value: 0 } };
   G.add(new Points(g1, new ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: u1, transparent: true, depthWrite: false })));
 
-  const hues: Record<string, number> = { reveia: 152, takt: 28, quorum: 184, lunar: 220, platform: 268 };
-  const MK = [
-    { id: "platform", lat: 0, lon: 0, center: true },
-    { id: "takt", lat: 24, lon: -28 },
-    { id: "quorum", lat: 2, lon: -40 },
-    { id: "reveia", lat: -26, lon: 22 },
-  ].map((m) => {
-    const a = (m.lat * Math.PI) / 180, b = (m.lon * Math.PI) / 180;
-    return { ...m, v: new Vector3(Math.cos(a) * Math.sin(b), Math.sin(a), Math.cos(a) * Math.cos(b)).multiplyScalar(1.015) };
-  });
+  const MK = MARKERS.map((m) => ({ ...m, v: new Vector3(...m.p) }));
   const mp = new Float32Array(MK.length * 3), ms = new Float32Array(MK.length), mc = new Float32Array(MK.length * 3);
-  MK.forEach((m, k) => { mp.set([m.v.x, m.v.y, m.v.z], k * 3); ms[k] = m.center ? 0 : 16; });
+  MK.forEach((m, k) => { mp.set([m.v.x, m.v.y, m.v.z], k * 3); ms[k] = m.center ? 0 : MARK_SIZE; });
   const g2 = new BufferGeometry();
   g2.setAttribute("position", new BufferAttribute(mp, 3));
   g2.setAttribute("aSize", new BufferAttribute(ms, 1));
@@ -73,12 +62,12 @@ export function mountGlobe(sceneEl: HTMLElement, lowPower = false) {
   const rim = new Line(new BufferGeometry().setFromPoints(circle(1, 180)), new LineBasicMaterial({ transparent: true, opacity: 0.3 }));
   scene.add(rim);
   const orbit = new Group();
-  orbit.rotation.set(1.22, 0.18, 0.2);
+  orbit.rotation.set(...ORBIT_ROT);
   scene.add(orbit);
-  const ob = new Line(new BufferGeometry().setFromPoints(circle(1.36, 240)), new LineDashedMaterial({ dashSize: 0.03, gapSize: 0.05, transparent: true, opacity: 0.4 }));
+  const ob = new Line(new BufferGeometry().setFromPoints(circle(ORBIT_R, 240)), new LineDashedMaterial({ dashSize: 0.03, gapSize: 0.05, transparent: true, opacity: 0.4 }));
   ob.computeLineDistances();
   orbit.add(ob);
-  const moon = new Mesh(new SphereGeometry(0.07, mobile ? 14 : 24, mobile ? 10 : 24), new MeshBasicMaterial());
+  const moon = new Mesh(new SphereGeometry(MOON_R, mobile ? 14 : 24, mobile ? 10 : 24), new MeshBasicMaterial());
   orbit.add(moon);
 
   function colors() {
@@ -94,7 +83,8 @@ export function mountGlobe(sceneEl: HTMLElement, lowPower = false) {
   LB.insertAdjacentHTML("afterbegin", '<svg class="leaders" aria-hidden="true"></svg>');
   const leaders = LB.firstElementChild as SVGElement;
   const labels: Label[] = [...LB.querySelectorAll<HTMLElement>(".lbl")].map((el) => {
-    el.classList.remove("fb");
+    el.classList.remove("fb", "l");
+    el.style.marginTop = ""; /* poster layout (globe-loader fit) */
     const id = el.dataset.id!;
     const m = MK.find((x) => x.id === id);
     return { id, el, v: m?.v, center: !!m?.center, moon: id === "lunar", w: 0, h: 0, vis: 1, bx: 0, by: 0, left: false, anchor: null, pv: -1, pt: "", pd: "" };
@@ -105,8 +95,8 @@ export function mountGlobe(sceneEl: HTMLElement, lowPower = false) {
 
   /* Rotation state. Input handlers only accumulate deltas; all work happens in the next animation frame.
      After release the globe keeps its velocity and slows down (×0.9 per 60 Hz frame); once idle it eases back to the gentle sway. */
-  const YAW0 = qs.has("yaw") ? +qs.get("yaw")! : -0.2, PITCH0 = 0.12;
-  let yaw = YAW0, pitch = PITCH0, vYaw = 0, vPitch = 0, dx = 0, dy = 0, idleSince = -1e9, swayT = 0;
+  const HOME = qs.has("yaw") ? +qs.get("yaw")! : YAW0;
+  let yaw = HOME, pitch = PITCH0, vYaw = 0, vPitch = 0, dx = 0, dy = 0, idleSince = -1e9, swayT = 0;
   const TAU = Math.PI * 2, KY = 0.006, KP = 0.004, DAMP = 0.9, SLOP = 8;
   type Drag = { id: number; x: number; y: number; on: boolean };
   let drag: Drag | null = null;
@@ -176,7 +166,7 @@ export function mountGlobe(sceneEl: HTMLElement, lowPower = false) {
     swayT += dt / 1000;
     const k = Math.min(1, Math.max(0, (now - idleSince - 2500) / 4000));
     const ease = 1 - Math.pow(1 - 0.012 * k, f);
-    const off = YAW0 + Math.sin(swayT * 0.12) * 0.38 - yaw;
+    const off = HOME + Math.sin(swayT * 0.12) * 0.38 - yaw;
     yaw += (off - Math.round(off / TAU) * TAU) * ease; /* shortest way back, never unwinds whole turns */
     pitch += (PITCH0 - pitch) * ease;
     return true;
@@ -204,7 +194,7 @@ export function mountGlobe(sceneEl: HTMLElement, lowPower = false) {
 
   const GAP = 6;
   function place() {
-    const R = (H * 0.5) / (Math.tan((15 * Math.PI) / 180) * 5.3);
+    const R = (H * 0.5) / (Math.tan((FOV / 2 * Math.PI) / 180) * CAM_Z);
     const boxes: number[][] = [];
     for (const o of labels) {
       const s = o.moon ? proj(moon.position, orbit) : proj(o.v!, G);
@@ -251,8 +241,8 @@ export function mountGlobe(sceneEl: HTMLElement, lowPower = false) {
     const t = (now - t0) / 1000;
     G.rotation.set(pitch, yaw, 0);
     G.updateMatrixWorld();
-    const ma = still ? (qs.has("moon") ? +qs.get("moon")! : 3.5) : t * 0.18 + 3.5;
-    moon.position.set(Math.cos(ma) * 1.36, Math.sin(ma) * 1.36, 0);
+    const ma = still ? (qs.has("moon") ? +qs.get("moon")! : MOON0) : t * 0.18 + MOON0;
+    moon.position.set(Math.cos(ma) * ORBIT_R, Math.sin(ma) * ORBIT_R, 0);
     orbit.updateMatrixWorld();
     rim.quaternion.copy(cam.quaternion);
     r.render(scene, cam);

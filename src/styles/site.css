@@ -54,11 +54,21 @@ h1.name .ch{display:inline-block;font-variation-settings:"wght" 300,"wdth" 92;tr
 .btn kbd{font:500 11px "JetBrains Mono";opacity:.6}
 .scene{position:relative;aspect-ratio:1;max-height:640px;width:100%}
 .scene canvas{touch-action:pan-y;position:absolute;inset:0;width:100%;height:100%;display:block}
-.scene .poster{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle at 35% 32%,color-mix(in srgb,var(--ink) 14%,transparent),transparent 68%);border:1px solid var(--line)}
+/* poster: the scene's first frame as SVG (src/lib/globe-poster.ts); strokes in CSS px like WebGL points and 1-device-px lines */
+/* own layer: the intro animation next to it does not repaint its 1,600 dots on every frame (TBT) */
+.scene .poster{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;fill:none;stroke-linecap:square;will-change:transform}
+.poster path,.poster circle{vector-effect:non-scaling-stroke}
+/* dots: --ink as the points shader draws it (linear value, no sRGB encoding) */
+.poster .dots{stroke:#010202}[data-theme="dark"] .poster .dots{stroke:#e0e0da}.poster .mk{stroke-linecap:round}
+.poster .ln{stroke:var(--ink3);stroke-width:1}.poster .rim{opacity:.3}.poster .orb{opacity:.4;stroke-linecap:butt}
+@media (min-resolution:1.5dppx){.poster .ln{stroke-width:.67}}
+@media (min-resolution:2dppx) and (pointer:fine){.poster .ln{stroke-width:.5}}
+.poster .d1{display:none}
+@media (pointer:coarse),(max-width:699px){.poster .d1{display:inline}.poster .d2{display:none}}
 .webgl .scene .poster{display:none}
 .lbl{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:auto;touch-action:pan-y;cursor:pointer;text-decoration:none;color:inherit;transition:opacity .25s,visibility .25s}
 .lbl.off{visibility:hidden;pointer-events:none}
-#labels{position:absolute;inset:0;view-transition-name:hero-labels;pointer-events:none}
+#labels{position:absolute;inset:0;container-type:size;view-transition-name:hero-labels;pointer-events:none}
 ::view-transition-old(hero-labels){display:none}
 .leaders{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:var(--ink3);stroke-width:1}
 .lbl .tag{display:inline-flex;gap:8px;align-items:center;margin-left:0;padding:5px 10px;border:1px solid var(--line);background:color-mix(in srgb,var(--sf) 86%,transparent);backdrop-filter:blur(6px);border-radius:10px;font-size:13px;box-shadow:var(--shadow)}
@@ -255,8 +265,13 @@ footer a{color:inherit}
 .vis.moonvis img{height:100%;width:auto;aspect-ratio:820/940;display:block;-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 100%);mask-image:radial-gradient(closest-side,#000 78%,transparent 100%)}
 .vis.img img{width:100%;height:100%;object-fit:cover;display:block}
 .vis.img picture{display:contents}
-/* labels before/without WebGL: a readable column over the poster */
-.scene .lbl.fb{left:50%;top:calc(30% + var(--i) * 12%);transform:translate(-50%,-50%)}
+/* labels before/without WebGL: where the scene puts them at the home view, with the same 14px leader */
+.scene .lbl.fb{display:flex;left:var(--x);top:var(--y);transform:translate(14px,-50%)}
+.scene .lbl.fb.l{transform:translate(calc(-100% - 14px),-50%)}
+.scene .lbl.fb:not(.center)::before{content:"";position:absolute;top:50%;right:100%;width:14px;border-top:1px solid var(--ink3)}
+.scene .lbl.fb.l::before{right:auto;left:100%}
+.scene .lbl.fb.center{left:50%;top:87%;transform:translateX(-50%)}
+@container (width<500px){.scene .lbl.fb.center{top:84%}}
 .acc-hint{margin-left:auto;color:hsl(var(--h) 75% 27%);font-weight:500}
 [data-theme="dark"] .acc-hint{color:hsl(var(--h) 70% 70%)}
 .chip.static{cursor:default}
