@@ -1,0 +1,30 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { routes, other, type Lang } from "../i18n/ui";
+import { profile } from "../lib/content";
+import { withBase } from "../lib/paths";
+import { privacy, privacyPaths, LAST_UPDATED } from "../data/quorum-radar-privacy";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = privacy[lang];
+const date = LAST_UPDATED && new Date(`${LAST_UPDATED}T12:00:00Z`).toLocaleDateString(lang === "es" ? "es-ES" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+---
+<Layout lang={lang} title={`${c.title} · ${profile.name}`} description={c.description} path={privacyPaths[lang]} alt={privacyPaths[other(lang)]} active="products">
+  <article class="page wrap legal">
+    <a class="back" href={withBase(routes.product(lang, "quorum-radar"))}>← {c.back}</a>
+    <h1>{c.title}</h1>
+    <p class="lead">{c.updated}: {date ? <time datetime={LAST_UPDATED}>{date}</time> : c.pending}</p>
+    <div class="prose">
+      {c.intro.map((p) => <p set:html={p} />)}
+      {c.sections.map((s) => (
+        <>
+          <h2>{s.h}</h2>
+          {s.p?.map((p) => <p set:html={p} />)}
+          {s.list && <ul>{s.list.map((li) => <li set:html={li} />)}</ul>}
+          {s.after?.map((p) => <p set:html={p} />)}
+        </>
+      ))}
+    </div>
+  </article>
+</Layout>
