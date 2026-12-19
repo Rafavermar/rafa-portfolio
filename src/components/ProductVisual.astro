@@ -3,27 +3,44 @@ import { Picture } from "astro:assets";
 import lunarFullEs from "../assets/products/lunar-atlas-es.jpg";
 import lunarFullEn from "../assets/products/lunar-atlas-en.jpg";
 import lunarGlobe from "../assets/products/lunar-globe.jpg";
+import marsFullEs from "../assets/products/mars-atlas-es.jpg";
+import marsFullEn from "../assets/products/mars-atlas-en.jpg";
+import marsGlobe from "../assets/products/mars-globe.jpg";
 import { svgReveia, svgTakt, svgQuorum } from "../lib/illustrations";
 import type { Product } from "../lib/content";
 import type { Lang } from "../i18n/ui";
 
 interface Props { product: Product; lang: Lang; full?: boolean; eager?: boolean }
 const { product: p, lang, full = false, eager = false } = Astro.props;
-/* Real screenshots of the public atlas (lrea.rafavm.dev): the wide one keeps the atlas interface in each language; the card crop has no text. */
-const lunarFull = lang === "es" ? lunarFullEs : lunarFullEn;
-const lunarAlt = lang === "es"
-  ? (full ? "Captura del atlas en español: el globo lunar en vista del polo sur, con los puntos de los registros publicados sobre el mosaico LRO WAC y la barra de búsqueda arriba" : "El globo lunar del atlas en vista del polo sur, con los puntos de los registros publicados")
-  : (full ? "Screenshot of the atlas in English: the Moon globe in south-pole view, with points for the published records over the LRO WAC mosaic and the search bar above" : "The atlas Moon globe in south-pole view, with points for the published records");
+/* Real screenshots of the public atlases (lrea.rafavm.dev, mrea.rafavm.dev): the wide one keeps the atlas interface in each language; the card crop has no text. */
+const atlases = {
+  lunar: {
+    full: { es: lunarFullEs, en: lunarFullEn }, globe: lunarGlobe,
+    alt: {
+      es: ["Captura del atlas en español: el globo lunar en vista del polo sur, con los puntos de los registros publicados sobre el mosaico LRO WAC y la barra de búsqueda arriba", "El globo lunar del atlas en vista del polo sur, con los puntos de los registros publicados"],
+      en: ["Screenshot of the atlas in English: the Moon globe in south-pole view, with points for the published records over the LRO WAC mosaic and the search bar above", "The atlas Moon globe in south-pole view, with points for the published records"],
+    },
+  },
+  mars: {
+    full: { es: marsFullEs, en: marsFullEn }, globe: marsGlobe,
+    alt: {
+      es: ["Captura del atlas en español: el globo de Marte sobre el mosaico Viking de NASA Mars Trek, con los puntos de los hallazgos en torno a Jezero y la lista de 27 hallazgos a la izquierda", "El globo de Marte del atlas, con los puntos de los hallazgos publicados en torno al cráter Jezero"],
+      en: ["Screenshot of the atlas in English: the Mars globe over the Viking mosaic from NASA Mars Trek, with points for the findings around Jezero and the list of 27 findings on the left", "The atlas Mars globe, with points for the published findings around Jezero crater"],
+    },
+  },
+};
+const atlas = p.id === "lunar" || p.id === "mars" ? atlases[p.id] : undefined;
+const alt = atlas?.alt[lang][full ? 0 : 1] ?? "";
 ---
-<div class:list={["vis", { img: p.id === "lunar" && full, moonvis: p.id === "lunar" && !full }]} style={`--h:${p.hue};view-transition-name:v-${p.id}`}>
+<div class:list={["vis", p.id, { img: atlas && full, moonvis: atlas && !full }]} style={`--h:${p.hue};view-transition-name:v-${p.id}`}>
   {p.id === "reveia" && <Fragment set:html={svgReveia(lang)} />}
   {p.id === "takt" && <Fragment set:html={svgTakt(lang)} />}
   {p.id === "quorum" && <Fragment set:html={svgQuorum(lang)} />}
-  {p.id === "lunar" && full && (
-    <Picture src={lunarFull} formats={["avif", "webp"]} widths={[640, 960, 1280, 1690]} sizes="(max-width: 960px) 100vw, 900px" alt={lunarAlt} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} class="lunar-full" />
+  {atlas && full && (
+    <Picture src={atlas.full[lang]} formats={["avif", "webp"]} widths={[640, 960, 1280, 1690]} sizes="(max-width: 960px) 100vw, 900px" alt={alt} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} class="lunar-full" />
   )}
-  {p.id === "lunar" && !full && (
-    <Picture src={lunarGlobe} formats={["avif", "webp"]} widths={[200, 300, 420]} sizes="190px" alt={lunarAlt} loading="lazy" class="lunar-moon" />
+  {atlas && !full && (
+    <Picture src={atlas.globe} formats={["avif", "webp"]} widths={[200, 300, 420]} sizes="190px" alt={alt} loading="lazy" class="lunar-moon" />
   )}
   {p.id === "platform" && (
     <div class="pipe" aria-hidden="true">{p.flow[lang].map((s, i) => <><span class={i === 1 ? "d" : ""}>{s}</span>{i < 2 && <em>→</em>}</>)}</div>
