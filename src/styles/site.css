@@ -261,6 +261,7 @@ footer a{color:inherit}
 .ch{display:inline-block;transition:font-variation-settings .3s var(--ease),color .3s}
 .vis.moonvis{background:#0b0c10}
 [data-theme="dark"] .vis.moonvis{background:#0b0c10}
+.vis.moonvis.mars{background:#0e0604}
 .vis.moonvis picture{position:absolute;inset:0;display:flex;justify-content:center}
 .vis.moonvis img{height:100%;width:auto;aspect-ratio:820/940;display:block;-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 100%);mask-image:radial-gradient(closest-side,#000 78%,transparent 100%)}
 .vis.img img{width:100%;height:100%;object-fit:cover;display:block}
