@@ -1,8 +1,8 @@
 // Privacy policy of the Quorum Radar Android app. The app links to these two routes from Settings: do not change them.
-// Text checked against the app code (version 0.5.8, edition without location). Strings may hold inline HTML.
+// Text checked against the app code (version 0.6.0, b1be0e8, edition without location). Strings may hold inline HTML.
 
 /** Poner la fecha del día en que se publique, en formato AAAA-MM-DD (p. ej. "2026-12-20"). Mientras sea null, la página muestra «pendiente de publicar». */
-export const LAST_UPDATED: string | null = null;
+export const LAST_UPDATED: string | null = "2026-12-23";
 
 export const CONTACT = "quorum@rafavm.dev";
 
@@ -57,7 +57,7 @@ export const privacy: Record<"es" | "en", { title: string; description: string; 
       {
         h: "Cuánto tiempo se conservan y cómo se borran",
         p: [
-          "Hasta que los borres. Puedes borrar cada sesión, todas las sesiones, cada lugar (sus sesiones se quedan, sin lugar) y lo guardado en Mis cosas. En Ajustes, «Borrar todos los datos» borra de una vez las sesiones, los lugares y Mis cosas, si no hay un censo en marcha; tus ajustes se mantienen.",
+          "Hasta que los borres. Puedes borrar cada sesión, todas las sesiones, cada lugar (sus sesiones se quedan, sin lugar) y lo guardado en Mis cosas. En Ajustes, «Borrar todos los datos» borra de una vez las sesiones, los lugares y Mis cosas; tus ajustes se mantienen. Si hay un censo en marcha, termínalo antes: mientras tanto solo se borra Mis cosas.",
           "Al desinstalar la app se borra todo lo anterior. Los archivos que hayas exportado tienes que borrarlos tú.",
         ],
       },
@@ -90,7 +90,7 @@ export const privacy: Record<"es" | "en", { title: string; description: string; 
         list: [
           "Counts: how many people are estimated, how many devices there are of each type and of some manufacturers, and at what time.",
           "What you type: the name of a place, its capacity and how many people you counted.",
-          "For the devices you choose in My things: the name shown by your phone and the last time they were detected. That name may include a person’s name if the device is called that. Their Bluetooth address is not stored.",
+          "For the devices you choose in My things: the name shown by your phone and the last time they were detected. That name may include a person’s name if the device is named after them. Their Bluetooth address is not stored.",
           "Your app settings, such as how often a sample is taken.",
         ],
       },
@@ -107,7 +107,7 @@ export const privacy: Record<"es" | "en", { title: string; description: string; 
       {
         h: "How long it is kept and how to delete it",
         p: [
-          "Until you delete it. You can delete each session, all sessions, each place (its sessions are kept, without a place) and what is stored in My things. In Settings, “Delete all data” deletes sessions, places and My things in one go, as long as no census is running; your settings are kept.",
+          "Until you delete it. You can delete each session, all sessions, each place (its sessions are kept, without a place) and what is stored in My things. In Settings, “Delete all data” deletes sessions, places and My things in one go; your settings are kept. If a census is running, finish it first: until then, only My things is deleted.",
           "Uninstalling the app deletes all of the above. You have to delete any files you exported yourself.",
         ],
       },
