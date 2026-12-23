@@ -31,7 +31,7 @@ export const privacy: Record<"es" | "en", { title: string; description: string; 
         h: "Qué usa la app",
         list: [
           "<b>Señales Bluetooth cercanas.</b> Sirven para estimar cuánta gente hay. La dirección Bluetooth de cada dispositivo se usa solo en memoria, para no contarlo dos veces, y no se guarda. Tampoco se guardan los nombres de los dispositivos que se cuentan.",
-          "<b>Tus dispositivos vinculados</b>, si usas Mis cosas. La app lee la lista de dispositivos vinculados con tu móvil para que elijas cuáles quieres encontrar, y puede conectarse a ellos para medir su señal. La app excluye de esa lista los dispositivos que Android identifica como móviles. Esa identificación puede ser incompleta.",
+          "<b>Tus dispositivos vinculados</b>, si usas Mis cosas. La app lee la lista de dispositivos vinculados con tu móvil para que elijas cuáles quieres encontrar, y puede conectarse a ellos para medir su señal. La app solo muestra los que Android identifica como accesorios: audio y vídeo, relojes, periféricos y salud. Esa identificación puede ser incompleta.",
         ],
         after: ["Para las dos cosas usa el permiso «Dispositivos cercanos» de Android. La app no pide ni lee tu ubicación."],
       },
@@ -57,7 +57,7 @@ export const privacy: Record<"es" | "en", { title: string; description: string; 
       {
         h: "Cuánto tiempo se conservan y cómo se borran",
         p: [
-          "Hasta que los borres. Puedes borrar cada sesión, todas las sesiones, cada lugar (sus sesiones se quedan, sin lugar) y lo guardado en Mis cosas. En Ajustes, «Borrar todos los datos» borra de una vez las sesiones, los lugares y Mis cosas; tus ajustes se mantienen. Si hay un censo en marcha, termínalo antes: mientras tanto solo se borra Mis cosas.",
+          "Hasta que los borres. Puedes borrar cada sesión, todas las sesiones, cada lugar (sus sesiones se quedan, sin lugar) y lo guardado en Mis cosas. En Ajustes, «Borrar todos los datos» borra de una vez las sesiones, los lugares y Mis cosas; tus ajustes se mantienen. Si hay un censo en marcha, termínalo antes: hasta entonces no se borra nada.",
           "Al desinstalar la app se borra todo lo anterior. Los archivos que hayas exportado tienes que borrarlos tú.",
         ],
       },
@@ -81,7 +81,7 @@ export const privacy: Record<"es" | "en", { title: string; description: string; 
         h: "What the app uses",
         list: [
           "<b>Nearby Bluetooth signals.</b> They are used to estimate how many people are around. The Bluetooth address of each device is used only in memory, to avoid counting it twice, and is not stored. The names of the devices it counts are not stored either.",
-          "<b>Your paired devices</b>, if you use My things. The app reads the list of devices paired with your phone so you can choose which ones to find, and may connect to them to measure their signal. The app excludes devices that Android identifies as phones from that list. This identification may be incomplete.",
+          "<b>Your paired devices</b>, if you use My things. The app reads the list of devices paired with your phone so you can choose which ones to find, and may connect to them to measure their signal. The app only shows those Android identifies as accessories: audio and video, watches, peripherals and health. That identification may be incomplete.",
         ],
         after: ["For both, it uses Android’s “Nearby devices” permission. The app does not request or read your location."],
       },
@@ -107,7 +107,7 @@ export const privacy: Record<"es" | "en", { title: string; description: string; 
       {
         h: "How long it is kept and how to delete it",
         p: [
-          "Until you delete it. You can delete each session, all sessions, each place (its sessions are kept, without a place) and what is stored in My things. In Settings, “Delete all data” deletes sessions, places and My things in one go; your settings are kept. If a census is running, finish it first: until then, only My things is deleted.",
+          "Until you delete it. You can delete each session, all sessions, each place (its sessions are kept, without a place) and what is stored in My things. In Settings, “Delete all data” deletes sessions, places and My things in one go; your settings are kept. If a census is running, finish it first: until then nothing is erased.",
           "Uninstalling the app deletes all of the above. You have to delete any files you exported yourself.",
         ],
       },
