@@ -18,5 +18,6 @@
     { "label": "Medium", "url": "https://medium.com/@jr.vera.ma" }
   ],
   "languages": { "en": ["Spanish · native", "German · C1", "English · C1"], "es": ["Español · nativo", "Alemán · C1", "Inglés · C1"] },
+  "photo": "/images/profile/rafael-vera.jpg",
   "cv": { "en": "/documents/RafaelVera-CV-EN.pdf", "es": "/documents/RafaelVera-CV-ES.pdf" }
 }
