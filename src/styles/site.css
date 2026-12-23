@@ -134,6 +134,9 @@ section.sec{padding:96px 0 0}
 .log ul{margin:0;padding:0}.log li:first-child{border-top:0}
 .log .d{color:var(--ink3)}.log .p{display:flex;align-items:center;gap:8px;font:600 15px Saira;font-variation-settings:"wdth" 108}
 .log .p i{width:8px;height:8px;border-radius:2px;background:hsl(var(--h) 70% 52%)}
+.log .more{display:none;width:100%;padding:12px 22px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:600 15px "Inter Tight";cursor:pointer;text-align:left}
+.js .log ul:not(.open,.filtered)~.more{display:block}
+.js .log ul:not(.open,.filtered) li:nth-child(n+7){display:none}
 .log .src{padding:12px 22px;border-top:1px solid var(--line);color:var(--ink2);font-size:13px;background:var(--sf2)}
 /* experience (C index) */
 .idx{border-top:0}

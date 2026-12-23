@@ -12,6 +12,7 @@ const { lang, product: p } = Astro.props;
 const t = ui[lang];
 const log = updates.filter((u) => u.product === p.id);
 const linkedin = profile.links.find((l) => l.label === "LinkedIn")!.url;
+const main = p.beta ? { url: p.beta.download.url[lang], label: p.beta.download.label[lang] } : p.access ? { url: linkedin, label: t.access } : undefined;
 const ld = [{ "@type": "CreativeWork", name: p.name, description: p.desc[lang], inLanguage: lang, creator: { "@id": new URL(withBase("/#person"), Astro.site ?? "https://rafael-vera-maranon.com").href } }];
 ---
 <Layout lang={lang} title={`${p.name} · ${profile.name}`} description={p.desc[lang]} path={routes.product(lang, p.slug)} alt={routes.product(other(lang), p.slug)} active="products" ogType="article" jsonld={ld}>
@@ -23,6 +24,7 @@ const ld = [{ "@type": "CreativeWork", name: p.name, description: p.desc[lang], 
       <span class="st"><i></i>{p.status[lang]}</span>
       <h1 style={`view-transition-name:t-${p.id}`}>{p.name}</h1>
       <p class="lead">{p.desc[lang]}</p>
+      {main && <div class="ctas"><a class="btn pri" href={main.url} rel="noopener">{main.label} ↗</a></div>}
       <div class="facts">
         <div><small>{t.what}</small>{p.kind[lang]}</div>
         <div><small>{t.status}</small>{t.stages[p.stage]}<Stage stage={p.stage} lang={lang} /></div>
