@@ -23,7 +23,7 @@ export const privacy: Record<"es" | "en", { title: string; description: string; 
     updated: "Última actualización",
     pending: "pendiente de publicar",
     intro: [
-      `Quorum Radar es una app de Rafael Vera Marañón, publicada en Google Play por la cuenta «Rafael Vera». Contacto para cuestiones de privacidad: ${mail}.`,
+      `Quorum Radar es una app de Rafael Vera Marañón; en Google Play figura con la cuenta de desarrollador «Rafael Vera». Contacto para cuestiones de privacidad: ${mail}.`,
       "<b>En resumen.</b> La app guarda sus datos en tu móvil. No tiene permiso de internet, cuentas, anuncios ni herramientas de análisis, y no pide permiso de ubicación. El desarrollador no recibe lo que guardas en ella.",
     ],
     sections: [
@@ -73,7 +73,7 @@ export const privacy: Record<"es" | "en", { title: string; description: string; 
     updated: "Last updated",
     pending: "pending publication",
     intro: [
-      `Quorum Radar is an app by Rafael Vera Marañón, published on Google Play by the account “Rafael Vera”. Privacy contact: ${mail}.`,
+      `Quorum Radar is an app by Rafael Vera Marañón; on Google Play it is listed under the developer account “Rafael Vera”. Privacy contact: ${mail}.`,
       "<b>In short.</b> The app stores its data on your phone. It has no internet permission, accounts, ads or analytics tools, and it does not ask for location permission. The developer does not receive what you store in it.",
     ],
     sections: [
