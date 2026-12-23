@@ -75,7 +75,7 @@ const ld = [{ "@type": "CreativeWork", name: p.name, description: p.desc[lang], 
       {p.limits && (
         <>
           <h2>{t.limits}</h2>
-          <ul class="hl">{p.limits[lang].map((x) => <li>{x}</li>)}</ul>
+          <ul class="hl">{p.limits[lang].map((x) => <li>{x}</li>)}{p.privacy && <li><a href={withBase(p.privacy[lang])}>{t.privacyPolicy}</a></li>}</ul>
         </>
       )}
       {log.length > 0 && (
