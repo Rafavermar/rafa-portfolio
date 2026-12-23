@@ -4,7 +4,7 @@ Personal website for Rafael Vera Marañón, built with Astro (static output) and
 
 ## Local Development
 
-Recommended local runtime: Node.js 22.12.0 or newer.
+Recommended local runtime: Node.js 22.23.4 or newer.
 
 ```bash
 npm install

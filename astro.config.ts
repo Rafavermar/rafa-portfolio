@@ -16,10 +16,15 @@ export default defineConfig({
   site,
   base,
   trailingSlash: "always",
+  // Astro 7 defaults to "jsx", which drops the spaces between inline elements.
+  compressHTML: true,
   build: {
     // The whole stylesheet is ~25 KiB: inlining it removes the render-blocking request.
     inlineStylesheets: "always",
   },
+  // Vite 8 minifies with Lightning CSS, which moves font-variation-settings before the
+  // font shorthand and so resets it (parcel-bundler/lightningcss#1433).
+  vite: { build: { cssMinify: false } },
   // Old single-language routes keep working (links from Medium, LinkedIn and search results).
   redirects: {
     "/projects/": "/en/projects/",
