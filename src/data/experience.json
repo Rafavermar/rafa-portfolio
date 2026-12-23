@@ -4,7 +4,7 @@
       "en": "Databricks stable in production, controlled ADF↔Databricks CI/CD promotions, Lakeflow Jobs migration, AWS target design.",
       "es": "Databricks estable en producción, promociones CI/CD controladas entre ADF y Databricks, migración a Lakeflow Jobs y diseño del destino en AWS.",
       "stack": "Databricks · Lakeflow · ADF · Unity Catalog · AWS" },
-    { "from": "2026", "to": { "en": "2026", "es": "2026" }, "role": "Data Engineer & Platform Architect", "org": "Capgemini", "place": { "en": "remote", "es": "remoto" },
+    { "from": "2026", "to": { "en": "2026", "es": "2026" }, "role": "Data Engineer and Data Platform Engineer", "org": "Capgemini", "place": { "en": "remote", "es": "remoto" },
       "en": "Synapse, ADF and SAP BW ingestion for a Dutch insurer; Fabric and Databricks accelerators.",
       "es": "Ingesta con Synapse, ADF y SAP BW para una aseguradora holandesa; aceleradores de Fabric y Databricks.",
       "stack": "Synapse · ADF · SAP BW · Fabric" },
