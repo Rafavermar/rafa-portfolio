@@ -31,7 +31,7 @@ export const privacy: Record<"es" | "en", { title: string; description: string; 
         h: "Qué usa la app",
         list: [
           "<b>Señales Bluetooth cercanas.</b> Sirven para estimar cuánta gente hay. La dirección Bluetooth de cada dispositivo se usa solo en memoria, para no contarlo dos veces, y no se guarda. Tampoco se guardan los nombres de los dispositivos que se cuentan.",
-          "<b>Tus dispositivos vinculados</b>, si usas Mis cosas. La app lee la lista de dispositivos vinculados con tu móvil para que elijas cuáles quieres encontrar, y puede conectarse a ellos para medir su señal. Los móviles no aparecen en esa lista: no se pueden elegir.",
+          "<b>Tus dispositivos vinculados</b>, si usas Mis cosas. La app lee la lista de dispositivos vinculados con tu móvil para que elijas cuáles quieres encontrar, y puede conectarse a ellos para medir su señal. La app excluye de esa lista los dispositivos que Android identifica como móviles. Esa identificación puede ser incompleta.",
         ],
         after: ["Para las dos cosas usa el permiso «Dispositivos cercanos» de Android. La app no pide ni lee tu ubicación."],
       },
@@ -40,7 +40,7 @@ export const privacy: Record<"es" | "en", { title: string; description: string; 
         list: [
           "Recuentos: cuántas personas se estiman, cuántos dispositivos hay de cada tipo y de algunos fabricantes, y a qué hora.",
           "Lo que escribes: el nombre de un lugar, su aforo y cuánta gente contaste.",
-          "De los dispositivos que eliges en Mis cosas: el nombre que muestra el móvil y la última vez que se detectaron. Ese nombre puede incluir el de una persona si el dispositivo se llama así. Su dirección Bluetooth no se guarda.",
+          "De los dispositivos que eliges en Mis cosas: el nombre que muestra el móvil, la última vez que se detectaron y si fue por anuncio Bluetooth o por conexión. Ese nombre puede incluir el de una persona si el dispositivo se llama así. Su dirección Bluetooth no se guarda.",
           "Tus ajustes de la app, como cada cuánto se toma una muestra.",
         ],
       },
@@ -81,7 +81,7 @@ export const privacy: Record<"es" | "en", { title: string; description: string; 
         h: "What the app uses",
         list: [
           "<b>Nearby Bluetooth signals.</b> They are used to estimate how many people are around. The Bluetooth address of each device is used only in memory, to avoid counting it twice, and is not stored. The names of the devices it counts are not stored either.",
-          "<b>Your paired devices</b>, if you use My things. The app reads the list of devices paired with your phone so you can choose which ones to find, and may connect to them to measure their signal. Phones are left out of that list and cannot be chosen.",
+          "<b>Your paired devices</b>, if you use My things. The app reads the list of devices paired with your phone so you can choose which ones to find, and may connect to them to measure their signal. The app excludes devices that Android identifies as phones from that list. This identification may be incomplete.",
         ],
         after: ["For both, it uses Android’s “Nearby devices” permission. The app does not request or read your location."],
       },
@@ -90,7 +90,7 @@ export const privacy: Record<"es" | "en", { title: string; description: string; 
         list: [
           "Counts: how many people are estimated, how many devices there are of each type and of some manufacturers, and at what time.",
           "What you type: the name of a place, its capacity and how many people you counted.",
-          "For the devices you choose in My things: the name shown by your phone and the last time they were detected. That name may include a person’s name if the device is named after them. Their Bluetooth address is not stored.",
+          "For devices you choose in My things: the name shown by your phone, when they were last detected, and whether they were detected through a Bluetooth advertisement or a connection. That name may include a person’s name if the device is named after them. Their Bluetooth address is not stored.",
           "Your app settings, such as how often a sample is taken.",
         ],
       },
