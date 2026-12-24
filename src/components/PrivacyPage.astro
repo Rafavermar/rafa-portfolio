@@ -12,7 +12,7 @@ const date = LAST_UPDATED && new Date(`${LAST_UPDATED}T12:00:00Z`).toLocaleDateS
 ---
 <Layout lang={lang} title={`${c.title} · ${profile.name}`} description={c.description} path={privacyPaths[lang]} alt={privacyPaths[other(lang)]} active="products">
   <article class="page wrap legal">
-    <a class="back" href={withBase(routes.product(lang, "quorum-radar"))}>← {c.back}</a>
+    <a class="back" href={withBase(routes.product(lang, "findorum"))}>← {c.back}</a>
     <h1>{c.title}</h1>
     <p class="lead">{c.updated}: {date ? <time datetime={LAST_UPDATED}>{date}</time> : c.pending}</p>
     <div class="prose">
