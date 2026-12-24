@@ -4,7 +4,7 @@
 /** Poner la fecha del día en que se publique, en formato AAAA-MM-DD (p. ej. "2026-12-20"). Mientras sea null, la página muestra «pendiente de publicar». */
 export const LAST_UPDATED: string | null = "2026-12-24";
 
-export const CONTACT = "quorum@rafavm.dev";
+export const CONTACT = "findorum@rafavm.dev";
 
 const mail = `<a href="mailto:${CONTACT}">${CONTACT}</a>`;
 
