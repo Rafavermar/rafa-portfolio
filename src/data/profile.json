@@ -3,14 +3,14 @@
   "shortName": "Rafael Vera",
   "role": "Senior Data & AI Platform Engineer",
   "place": { "en": "Málaga, Spain · remote / hybrid", "es": "Málaga · remoto / híbrido" },
-  "now": { "en": "Building Reveia, Takt, Quorum Radar, Lunar Resource Atlas and Mars Resource Atlas", "es": "Ahora: Reveia, Takt, Quorum Radar, Lunar Resource Atlas y Mars Resource Atlas" },
+  "now": { "en": "Building Reveia, Takt, Findorum, Lunar Resource Atlas and Mars Resource Atlas", "es": "Ahora: Reveia, Takt, Findorum, Lunar Resource Atlas y Mars Resource Atlas" },
   "pitch": {
     "en": "I stabilise production data platforms on Databricks, AWS, Azure and Fabric — and build my own products on a self-hosted platform run with supervised AI agents.",
     "es": "Estabilizo plataformas de datos en producción con Databricks, AWS, Azure y Fabric, y desarrollo mis propios productos sobre una plataforma autoalojada que gestiono con agentes de IA supervisados."
   },
   "description": {
-    "en": "Senior Data & AI Platform Engineer in Málaga. Databricks, AWS, Azure and Microsoft Fabric in production, plus my own products: Reveia, Takt, Quorum Radar, Lunar Resource Atlas, Mars Resource Atlas and a self-hosted platform.",
-    "es": "Senior Data & AI Platform Engineer en Málaga. Databricks, AWS, Azure y Microsoft Fabric en producción, y mis propios productos: Reveia, Takt, Quorum Radar, Lunar Resource Atlas, Mars Resource Atlas y una plataforma autoalojada."
+    "en": "Senior Data & AI Platform Engineer in Málaga. Databricks, AWS, Azure and Microsoft Fabric in production, plus my own products: Reveia, Takt, Findorum, Lunar Resource Atlas, Mars Resource Atlas and a self-hosted platform.",
+    "es": "Senior Data & AI Platform Engineer en Málaga. Databricks, AWS, Azure y Microsoft Fabric en producción, y mis propios productos: Reveia, Takt, Findorum, Lunar Resource Atlas, Mars Resource Atlas y una plataforma autoalojada."
   },
   "links": [
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/rafael-vera-mara%C3%B1%C3%B3n/" },

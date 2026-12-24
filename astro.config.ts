@@ -34,5 +34,10 @@ export default defineConfig({
     "/certifications/": "/en/#certifications",
     "/contact/": "/en/#contact",
     "/expertise/": "/en/#experience",
+    // Quorum Radar was renamed Findorum. Installed apps link to the old privacy pages: keep these.
+    "/es/productos/quorum-radar/": "/es/productos/findorum/",
+    "/en/products/quorum-radar/": "/en/products/findorum/",
+    "/es/productos/quorum-radar/privacidad/": "/es/productos/findorum/privacidad/",
+    "/en/products/quorum-radar/privacy/": "/en/products/findorum/privacy/",
   },
 });

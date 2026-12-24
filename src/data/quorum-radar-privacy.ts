@@ -1,29 +1,29 @@
-// Privacy policy of the Quorum Radar Android app. The app links to these two routes from Settings: do not change them.
+// Privacy policy of the Findorum Android app. Installed apps link from Settings to these routes or to the old quorum-radar ones, redirected in astro.config.ts: keep both.
 // Text checked against the app code (version 0.6.0, b1be0e8, edition without location). Strings may hold inline HTML.
 
 /** Poner la fecha del día en que se publique, en formato AAAA-MM-DD (p. ej. "2026-12-20"). Mientras sea null, la página muestra «pendiente de publicar». */
-export const LAST_UPDATED: string | null = "2026-12-23";
+export const LAST_UPDATED: string | null = "2026-12-24";
 
 export const CONTACT = "quorum@rafavm.dev";
 
 const mail = `<a href="mailto:${CONTACT}">${CONTACT}</a>`;
 
 export const privacyPaths = {
-  es: "/es/productos/quorum-radar/privacidad/",
-  en: "/en/products/quorum-radar/privacy/",
+  es: "/es/productos/findorum/privacidad/",
+  en: "/en/products/findorum/privacy/",
 } as const;
 
 type Section = { h: string; p?: string[]; list?: string[]; after?: string[] };
 
 export const privacy: Record<"es" | "en", { title: string; description: string; back: string; updated: string; pending: string; intro: string[]; sections: Section[] }> = {
   es: {
-    title: "Política de privacidad de Quorum Radar",
-    description: "Qué datos usa y guarda la app Quorum Radar, con quién se comparten y cómo se borran.",
-    back: "Volver a Quorum Radar",
+    title: "Política de privacidad de Findorum",
+    description: "Qué datos usa y guarda la app Findorum, con quién se comparten y cómo se borran.",
+    back: "Volver a Findorum",
     updated: "Última actualización",
     pending: "pendiente de publicar",
     intro: [
-      `Quorum Radar es una app de Rafael Vera Marañón; en Google Play figura con la cuenta de desarrollador «Rafael Vera». Contacto para cuestiones de privacidad: ${mail}.`,
+      `Findorum es una app de Rafael Vera Marañón; en Google Play figura con la cuenta de desarrollador «Rafael Vera». Contacto para cuestiones de privacidad: ${mail}.`,
       "<b>En resumen.</b> La app guarda sus datos en tu móvil. No tiene permiso de internet, cuentas, anuncios ni herramientas de análisis, y no pide permiso de ubicación. El desarrollador no recibe lo que guardas en ella.",
     ],
     sections: [
@@ -67,13 +67,13 @@ export const privacy: Record<"es" | "en", { title: string; description: string; 
     ],
   },
   en: {
-    title: "Quorum Radar privacy policy",
-    description: "What data the Quorum Radar app uses and stores, who it is shared with and how to delete it.",
-    back: "Back to Quorum Radar",
+    title: "Findorum privacy policy",
+    description: "What data the Findorum app uses and stores, who it is shared with and how to delete it.",
+    back: "Back to Findorum",
     updated: "Last updated",
     pending: "pending publication",
     intro: [
-      `Quorum Radar is an app by Rafael Vera Marañón; on Google Play it is listed under the developer account “Rafael Vera”. Privacy contact: ${mail}.`,
+      `Findorum is an app by Rafael Vera Marañón; on Google Play it is listed under the developer account “Rafael Vera”. Privacy contact: ${mail}.`,
       "<b>In short.</b> The app stores its data on your phone. It has no internet permission, accounts, ads or analytics tools, and it does not ask for location permission. The developer does not receive what you store in it.",
     ],
     sections: [
