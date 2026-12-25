@@ -88,7 +88,7 @@
       "en": "Helps you find your Bluetooth accessories, such as earphones or a watch, and makes an anonymous estimate of how many people are nearby. No internet permission, and it does not store Bluetooth addresses or the names of the devices it counts. It is an estimate, not an exact count.",
       "es": "Te ayuda a encontrar tus accesorios Bluetooth, como unos auriculares o un reloj, y estima de forma anónima cuánta gente hay cerca. Sin permiso de internet, y no guarda direcciones Bluetooth ni los nombres de los dispositivos que cuenta. Es una estimación, no un recuento exacto."
     },
-    "flow": { "en": ["My things", "Find", "Radar", "Census", "Places"], "es": ["Mis cosas", "Buscar", "Radar", "Censo", "Lugares"] },
+    "flow": { "en": ["Bluetooth items", "Find", "Radar", "Census", "Places"], "es": ["Objetos Bluetooth", "Buscar", "Radar", "Censo", "Lugares"] },
     "how": {
       "steps": {
         "en": [
@@ -115,8 +115,8 @@
     },
     "stack": "Kotlin · Jetpack Compose · Coroutines/Flow · Room",
     "built": {
-      "en": ["Android app in Spanish and English, being tested on a real phone", "My things: whether each of your accessories is nearby and when it was last detected", "Find with “closer / farther”, approximate distance, vibration and the “Right here” message", "Live radar with “People” and “Everything” modes and an approximate range in metres that you can adjust", "Censuses with chart, peak, average and pauses, and CSV export", "Places: how many people there usually are each hour, with optional adjustment using the real number of people", "Device classifier in plain Kotlin, covered by automated tests"],
-      "es": ["App Android en español e inglés, en pruebas en un móvil real", "Mis cosas: si tienes cerca cada uno de tus accesorios y cuándo se detectó por última vez", "Buscar con «más cerca / más lejos», distancia aproximada, vibración y el mensaje «Aquí al lado»", "Radar en directo con los modos «Personas» y «Todo» y un alcance orientativo en metros que puedes ajustar", "Censos con gráfica, pico, media y pausas, y exportación a CSV", "Lugares: cuánta gente suele haber por hora, con ajuste opcional con la gente que hay de verdad", "Clasificador de dispositivos en Kotlin puro, con tests automáticos"]
+      "en": ["Android app in Spanish and English, being tested on a real phone", "Bluetooth items: whether each of your accessories is nearby and when it was last detected", "Find with “closer / farther”, approximate distance, vibration and the “Right here” message", "Live radar with “People” and “Everything” modes and an approximate range in metres that you can adjust", "Censuses with chart, peak, average and pauses, and CSV export", "Places: how many people there usually are each hour, with optional adjustment using the real number of people", "Device classifier in plain Kotlin, covered by automated tests"],
+      "es": ["App Android en español e inglés, en pruebas en un móvil real", "Objetos Bluetooth: si tienes cerca cada uno de tus accesorios y cuándo se detectó por última vez", "Buscar con «más cerca / más lejos», distancia aproximada, vibración y el mensaje «Aquí al lado»", "Radar en directo con los modos «Personas» y «Todo» y un alcance orientativo en metros que puedes ajustar", "Censos con gráfica, pico, media y pausas, y exportación a CSV", "Lugares: cuánta gente suele haber por hora, con ajuste opcional con la gente que hay de verdad", "Clasificador de dispositivos en Kotlin puro, con tests automáticos"]
     },
     "privacy": { "en": "/en/products/findorum/privacy/", "es": "/es/productos/findorum/privacidad/" },
     "limits": {
