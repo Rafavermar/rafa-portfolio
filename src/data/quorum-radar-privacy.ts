@@ -2,7 +2,7 @@
 // Text checked against the app code (version 1.2.0, b1cfa48, edition without location). Strings may hold inline HTML.
 
 /** Poner la fecha del día en que se publique, en formato AAAA-MM-DD (p. ej. "2026-12-20"). Mientras sea null, la página muestra «pendiente de publicar». */
-export const LAST_UPDATED: string | null = null;
+export const LAST_UPDATED: string | null = "2026-12-25";
 
 export const CONTACT = "findorum@rafavm.dev";
 
