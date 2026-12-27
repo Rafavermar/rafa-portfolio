@@ -54,6 +54,7 @@ const counts = { all: work.length, oss: oss.length, lab: labs.length, article: a
 
     <section class="sec" id="products" aria-labelledby="h-products">
       <div class="sh rv"><span class="n">01</span><h2 id="h-products">{t.pH}</h2><p>{t.pP}</p></div>
+      <a class="card" href={withBase(routes.atlas(lang))} style="margin-bottom:16px"><b>{t.atlasHome} →</b><span class="s">{t.atlasHomeP}</span></a>
       <div class="cases">
         {products.map((p) => (
           <a class="case rv" href={withBase(routes.product(lang, p.slug))} style={`--h:${p.hue}`}>
