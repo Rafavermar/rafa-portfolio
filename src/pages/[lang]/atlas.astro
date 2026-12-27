@@ -12,7 +12,7 @@ const lang = Astro.params.lang as Lang;
 const t = ui[lang];
 ---
 <Layout lang={lang} title={`${t.atlasTitle} · ${profile.name}`} description={t.atlasLead} path={routes.atlas(lang)} alt={routes.atlas(other(lang))} active="products">
-  <div class="page wrap" style="padding-top:calc(var(--nav) + 36px);padding-bottom:28px">
+  <div class="page wrap" style="padding-bottom:28px">
     <a class="back" href={`${withBase(routes.home(lang))}#products`}>← {t.back}</a>
     <h1>{t.atlasTitle}</h1>
     <p class="lead">{t.atlasLead}</p>
