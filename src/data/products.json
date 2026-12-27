@@ -133,6 +133,7 @@
       "en": "A 3D Moon atlas that brings together, in one view, results published by missions from different countries, with source, uncertainty and limits. 42 records on water and volatiles, ilmenite, sulphur, thorium, helium-3 and metals. Free access, no sign-up.",
       "es": "Atlas 3D de la Luna que reúne en una sola vista resultados publicados por misiones de distintos países, con fuente, incertidumbre y límites. 42 registros sobre agua y volátiles, ilmenita, azufre, torio, helio-3 y metales. De acceso libre y sin registro."
     },
+    "atlas": { "en": "Resources on the Moon: water and volatiles, ilmenite, sulphur, thorium, helium-3 and metals.", "es": "Recursos de la Luna: agua y volátiles, ilmenita, azufre, torio, helio-3 y metales." },
     "flow": { "en": ["Reviewed evidence", "Bronze·Silver·Gold", "Public 3D atlas"], "es": ["Evidencia revisada", "Bronze·Silver·Gold", "Atlas 3D público"] },
     "stack": { "en": "React 19 · TypeScript · Vite · CesiumJS · Pydantic · Parquet/DuckDB · FastAPI · Cloudflare Pages", "es": "React 19 · TypeScript · Vite · CesiumJS · Pydantic · Parquet/DuckDB · FastAPI · Cloudflare Pages" },
     "imageCredit": { "en": "Image: atlas screenshot; LRO WAC mosaic, NASA/LROC", "es": "Imagen: captura del atlas; mosaico LRO WAC, NASA/LROC" },
@@ -157,6 +158,7 @@
       "en": "A 3D Mars atlas that brings together, in one view, findings published by missions from the USA, Europe, China and the United Arab Emirates, with source, uncertainty and limits. 44 findings on ice and water, hydrated minerals, salts, oxygen made by MOXIE and building elements. Free access, no sign-up.",
       "es": "Atlas 3D de Marte que reúne en una sola vista hallazgos publicados por misiones de EE. UU., Europa, China y Emiratos Árabes Unidos, con fuente, incertidumbre y límites. 44 hallazgos sobre hielo y agua, minerales hidratados, sales, oxígeno producido por MOXIE y elementos de construcción. De acceso libre y sin registro."
     },
+    "atlas": { "en": "Resources on Mars: ice and water, hydrated minerals, salts, oxygen made by MOXIE and building elements.", "es": "Recursos de Marte: hielo y agua, minerales hidratados, sales, oxígeno producido por MOXIE y elementos de construcción." },
     "flow": { "en": ["Primary source", "Reviewed finding", "Public 3D atlas"], "es": ["Fuente primaria", "Hallazgo revisado", "Atlas 3D público"] },
     "stack": "React 19 · TypeScript · Vite · CesiumJS · Capacitor · Cloudflare Pages",
     "imageCredit": { "en": "Image: atlas screenshot; Viking MDIM 2.1 mosaic from NASA Mars Trek (NASA/USGS), enhanced colour", "es": "Imagen: captura del atlas; mosaico Viking MDIM 2.1 de NASA Mars Trek (NASA/USGS), color realzado" },
