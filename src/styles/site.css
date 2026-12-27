@@ -102,8 +102,8 @@ section.sec{padding:96px 0 0}
 [data-theme="dark"] .vis{background:hsl(var(--h) 28% 13%)}
 .meta{padding:20px 22px 22px;display:grid;gap:8px}
 .meta .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.meta h3{margin:0;font:600 28px/1 Saira;font-variation-settings:"wdth" 108;letter-spacing:-.01em;transition:font-weight .4s var(--ease)}
-.case:hover h3{font-weight:700}
+.meta :is(h2,h3){margin:0;font:600 28px/1 Saira;font-variation-settings:"wdth" 108;letter-spacing:-.01em;transition:font-weight .4s var(--ease)}
+.case:hover :is(h2,h3){font-weight:700}
 .st{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;padding:4px 10px;border-radius:99px;background:hsl(var(--h) 80% 50% / .12);color:hsl(var(--h) 75% 25%)}
 [data-theme="dark"] .st{color:hsl(var(--h) 80% 74%)}
 .st i{width:6px;height:6px;border-radius:50%;background:currentColor}
@@ -242,7 +242,7 @@ dialog::backdrop{background:rgba(10,10,14,.4);backdrop-filter:blur(3px)}
 @media (max-width:1080px) and (min-width:861px){.job{grid-template-columns:130px minmax(0,1fr)}.job p{grid-column:2}}
 @media (max-width:1080px) and (min-width:861px){.agrid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){
- .wrap{padding:0 16px}.tools .search{min-width:0}.tools .search .t{display:none}
+ .wrap{padding-left:16px;padding-right:16px}.tools .search{min-width:0}.tools .search .t{display:none}
  .hero{grid-template-columns:1fr;padding-top:calc(var(--nav) + 26px);min-height:0;gap:6px}
  h1.name{font-size:clamp(52px,17vw,88px)}
  .scene{max-width:400px;margin:4px auto 10px;width:100%}.lbl .tag small{display:none}

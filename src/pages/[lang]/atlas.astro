@@ -1,0 +1,32 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ProductVisual from "../../components/ProductVisual.astro";
+import { ui, routes, other, locales, type Lang } from "../../i18n/ui";
+import { products, profile } from "../../lib/content";
+import { withBase } from "../../lib/paths";
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+---
+<Layout lang={lang} title={`${t.atlasTitle} · ${profile.name}`} description={t.atlasLead} path={routes.atlas(lang)} alt={routes.atlas(other(lang))} active="products">
+  <div class="page wrap" style="padding-bottom:28px">
+    <a class="back" href={`${withBase(routes.home(lang))}#products`}>← {t.back}</a>
+    <h1>{t.atlasTitle}</h1>
+    <p class="lead">{t.atlasLead}</p>
+    <div class="cases">
+      {products.filter((p) => p.atlas && p.beta).map((p) => (
+        <a class="case" href={p.beta!.download.url[lang]} rel="noopener" style={`--h:${p.hue}`}>
+          <ProductVisual product={p} lang={lang} />
+          <div class="meta">
+            <div class="row"><h2>{p.name}</h2><span class="st"><i></i>{p.status[lang]}</span></div>
+            <p>{p.atlas![lang]}</p>
+            <span class="more-hint">{p.beta!.download.label[lang]} ↗</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</Layout>

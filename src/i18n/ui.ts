@@ -45,6 +45,9 @@ export const ui = {
     limits: "Limits and privacy",
     privacyPolicy: "Privacy policy",
     back: "Back to products",
+    atlasTitle: "Atlas",
+    atlasLead: "Two free-access resource atlases, one for the Moon and one for Mars, with cited evidence.",
+    atlasLink: "See both atlases",
     recent: "Recent changes",
     access: "Request access",
     accessP: "It’s private for now. Message me and I’ll get back to you personally.",
@@ -115,6 +118,9 @@ export const ui = {
     limits: "Límites y privacidad",
     privacyPolicy: "Política de privacidad",
     back: "Volver a productos",
+    atlasTitle: "Atlas",
+    atlasLead: "Dos atlas de recursos de acceso libre, uno de la Luna y otro de Marte, con evidencias citadas.",
+    atlasLink: "Ver los dos atlas",
     recent: "Últimos cambios",
     access: "Pedir acceso",
     accessP: "De momento es privado. Escríbeme por privado y te respondo personalmente.",
@@ -150,6 +156,7 @@ export const sectionIds = ["products", "updates", "experience", "work", "certifi
 export const routes = {
   home: (l: Lang) => `/${l}/`,
   product: (l: Lang, slug: string) => (l === "en" ? `/en/products/${slug}/` : `/es/productos/${slug}/`),
+  atlas: (l: Lang) => `/${l}/atlas/`,
   archive: (l: Lang) => (l === "en" ? "/en/projects/" : "/es/proyectos/"),
   project: (l: Lang, slug: string) => (l === "en" ? `/en/projects/${slug}/` : `/es/proyectos/${slug}/`),
 };

@@ -10,6 +10,7 @@ export const GET: APIRoute = async ({ site }) => {
   const pairs: [string, string][] = [];
   for (const l of locales) {
     pairs.push([routes.home(l), routes.home(other(l))]);
+    pairs.push([routes.atlas(l), routes.atlas(other(l))]);
     pairs.push([routes.archive(l), routes.archive(other(l))]);
     for (const p of products) pairs.push([routes.product(l, p.slug), routes.product(other(l), p.slug)]);
     for (const p of projects) pairs.push([routes.project(l, p.id), routes.project(other(l), p.id)]);
