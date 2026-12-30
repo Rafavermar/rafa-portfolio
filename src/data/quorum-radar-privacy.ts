@@ -1,8 +1,8 @@
 // Privacy policy of the Findorum Android app. Installed apps link from Settings to these routes or to the old quorum-radar ones, redirected in astro.config.ts: keep both.
-// Text and screen names checked against the app code (version 1.4.4, 0e959f1, edition without location). Strings may hold inline HTML.
+// Text and screen names checked against the app code (version 1.4.5, f7eb409, edition without location). Strings may hold inline HTML.
 
 /** Poner la fecha del día en que se publique, en formato AAAA-MM-DD (p. ej. "2026-12-20"). Mientras sea null, la página muestra «pendiente de publicar». */
-export const LAST_UPDATED: string | null = "2026-12-27";
+export const LAST_UPDATED: string | null = "2026-12-30";
 
 export const CONTACT = "findorum@rafavm.dev";
 
@@ -93,9 +93,9 @@ export const privacy: Record<"es" | "en", { title: string; description: string; 
       {
         h: "Cuánto tiempo se conservan y cómo se borran",
         p: [
-          "Hasta que los borres. Puedes borrar cada censo, todos los censos, cada lugar (sus censos se quedan, sin lugar), cada caja (sus cosas se quedan, sin caja), cada cosa, cada foto, cada prenda y los objetos Bluetooth, uno a uno o todos. Un sitio del inventario desaparece cuando ya no tiene cajas. En Ajustes, «Borrar todos los datos» borra de una vez los censos, los lugares, el inventario con sus fotos y préstamos, la ropa y los objetos Bluetooth; tus ajustes se mantienen. Si hay un censo en marcha, termínalo antes: hasta entonces no se borra nada.",
+          "Hasta que los borres. Puedes borrar cada censo, todos los censos, cada lugar (sus censos se quedan, sin lugar), cada caja (sus cosas se quedan, sin caja), cada cosa, cada foto, cada prenda y cada objeto Bluetooth. Un sitio del inventario desaparece cuando ya no tiene cajas. En Ajustes, «Borrar todos los datos» borra de una vez los censos, los lugares, el inventario con sus fotos y préstamos, la ropa y los objetos Bluetooth; tus ajustes se mantienen. Si hay un censo en marcha, termínalo antes: hasta entonces no se borra nada.",
           "Una foto se borra al quitarla o cambiarla, al borrar su caja o su cosa y al restaurar una copia. Mientras puedas deshacer ese cambio, el archivo sigue en el móvil; desaparece con el siguiente cambio del inventario, al salir de esa pantalla o, si la app se cerró antes, al volver a abrirla. Un préstamo se borra al marcar la cosa como devuelta, al guardarla en una caja o al borrarla.",
-          "Qué objeto Bluetooth lleva cada cosa se guarda hasta que lo separes o lo cambies, borres la cosa, elijas «Dejar de usar este Bluetooth», borres todos los objetos o todos los datos, o restaures una copia, que trae los suyos. Si solo lo desmarcas en la lista de vinculados, la cosa sigue recordando su nombre.",
+          "Qué objeto Bluetooth lleva cada cosa se guarda hasta que lo separes o lo cambies, borres la cosa, elijas «Dejar de usar este Bluetooth», borres todos los datos o restaures una copia, que trae los suyos. Si solo lo desmarcas en la lista de vinculados, la cosa sigue recordando su nombre.",
           "Al quitar un objeto Bluetooth, o al borrarlo todo, su aviso se apaga y también se borra, igual que el último sitio donde se oyó. Si lo añadiste desde la app, se quita además su asociación en Android. Si quedó vinculado, el vínculo sigue en los ajustes de Bluetooth del móvil, donde puedes quitarlo. El código grabado en una etiqueta NFC se queda en ella; sin la app no dice nada.",
           "Al desinstalar la app se borra todo lo que guarda en tu móvil. Ni eso ni «Borrar todos los datos» tocan los archivos que hayas exportado, como el CSV o la copia del inventario, ni las fotos de tu galería; si quieres borrarlos, tienes que hacerlo tú. Los vínculos Bluetooth y los códigos de las etiquetas NFC también se quedan.",
         ],
@@ -182,9 +182,9 @@ export const privacy: Record<"es" | "en", { title: string; description: string; 
       {
         h: "How long it is kept and how to delete it",
         p: [
-          "Until you delete it. You can delete each census, all censuses, each place (its censuses are kept, without a place), each box (its things are kept, without a box), each thing, each photo, each garment and the Bluetooth items, one by one or all of them. A place in the inventory disappears once it has no boxes. In Settings, “Delete all data” deletes censuses, places, the inventory with its photos and loans, clothes and Bluetooth items in one go; your settings are kept. If a census is running, finish it first: until then nothing is erased.",
+          "Until you delete it. You can delete each census, all censuses, each place (its censuses are kept, without a place), each box (its things are kept, without a box), each thing, each photo, each garment and each Bluetooth item. A place in the inventory disappears once it has no boxes. In Settings, “Delete all data” deletes censuses, places, the inventory with its photos and loans, clothes and Bluetooth items in one go; your settings are kept. If a census is running, finish it first: until then nothing is erased.",
           "A photo is deleted when you remove or change it, when you delete its box or thing, and when you restore a backup. While you can still undo that change, the file stays on the phone; it goes with the next change to the inventory, when you leave that screen or, if the app was closed first, when you open it again. A loan is deleted when you mark the thing as returned, put it in a box or delete it.",
-          "Which Bluetooth item each thing carries is kept until you unlink or change it, delete the thing, choose “Stop using this Bluetooth”, erase all items or all data, or restore a backup, which brings its own. If you only untick it in the list of paired devices, the thing still remembers its name.",
+          "Which Bluetooth item each thing carries is kept until you unlink or change it, delete the thing, choose “Stop using this Bluetooth”, delete all data or restore a backup, which brings its own. If you only untick it in the list of paired devices, the thing still remembers its name.",
           "When you remove a Bluetooth item, or delete everything, its alert is turned off and deleted too, and so is the last place it was heard near. If you added it from the app, its association in Android is also removed. If it was paired, the pairing stays in the phone’s Bluetooth settings, where you can remove it. The code written on an NFC tag stays on it; without the app it means nothing.",
           "Uninstalling the app deletes everything it stores on your phone. Neither that nor “Delete all data” touches the files you exported, such as the CSV or the inventory backup, or the photos in your gallery; if you want to delete those, you have to do it yourself. Bluetooth pairings and the codes on NFC tags also stay.",
         ],
